@@ -1,6 +1,6 @@
 # batget — specification
 
-Status: draft 0.1. Everything here is open to change until the first tagged release of `batget`.
+Status: draft 0.2. Everything here is open to change until the first tagged release of `batget`.
 
 batget is the package manager of banix, a Unix-like userland for Windows written in batch.
 This repository, `batget-batchfile-repos`, is its package index.
@@ -195,17 +195,25 @@ and `curl` or `bitsadmin` is enough.
 - The path goes straight to the `.cmd` of the owning package, not through the shim. `bac` relies on that
   path to find the block (section 10.1).
 - The first argument is the label to run.
-- Every lib file starts with a dispatcher:
+- Every lib file starts with a dispatcher, before its first label:
 
 ```bat
-@rem bdb: key=value files; not a command
-@if "%~1" == "" (@echo [bdb] library, not a command>&2&@exit /b 2)
-@for %%L in (.bdb.get .bdb.set .bdb.del .bdb.list) do @if "%~1" == "%%L" (@shift /1&@goto %%L)
-@echo [bdb] no public block %~1>&2&@exit /b 2
+@rem public: .bdb.get .bdb.set .bdb.del .bdb.list
+@for %%L in (:.bdb.get :.bdb.set :.bdb.del :.bdb.list) do @if "%~1" == "%%L" (@shift /1&@goto %%L)
+@echo [bdb] library, not a command>&2&@exit /b 2
 ```
 
+- The dispatcher shifts the label away, so a public block sees its own arguments as `%1`, `%2`, …
+- A lib that is also a command (such as `argp file args...`) jumps to its command block instead of failing.
 - Only blocks listed in the dispatcher are public. The rest are private to the lib.
-- A public block ends with `@goto :eof` or `@exit /b N`. It never jumps to a label outside its own file.
+- A public block ends with `@goto :eof`. It never jumps to a label outside its own file.
+- Lines before the first label are not a block, so `bac` never copies the dispatcher into a singlefile.
+- No user data travels as an argument of such a call: `call` would expand `%` again and double `^`.
+  Values go through the environment.
+- Code files use the `.cmd` extension. In a `.cmd` file every successful `set` resets `ERRORLEVEL` to `0`,
+  so an exit code is kept in the variable `ERRORLEVEL` and turned into the real one only by `:.std.err.out`
+  at the very end.
+- Files are written with CRLF line ends. With LF only, `goto` and `call :label` miss labels.
 
 ### 5.3 Local blocks
 
@@ -214,29 +222,42 @@ instead of being called:
 
 | block | why it must be local |
 |---|---|
-| `:.std.*` | sets the final `ERRORLEVEL` of the bin |
-| `:.argp.cap*` | reads `%1`, `%2`, … of the bin; through `call` the arguments would already be changed |
-| `:.argp.run` | calls the `:arg[...]` handlers, which are labels of the bin |
+| `:.std.err.out` | sets the final exit code of the bin |
+| `:.argp.parse` | reads `%1`, `%2`, … of the bin; through `call` the arguments would already be changed; then calls the `:arg[...]` handlers, which are labels of the bin |
+| `:.argp.next`, `:.argp.stop`, `:.argp.take`, `:.argp.peek`, `:.argp.need`, `:.argp.fail` | the labels a handler jumps to; they return to the parse loop of the bin |
 
-A lib marks its local blocks in its header comment (`@rem local: .argp.cap .argp.cap.pre ...`).
-`bac sync` copies the current version of each local block into the source `.cmd` of a bin;
-CI fails if a bin carries an old copy.
+A lib names its local blocks in its header comment (`@rem local: .argp.parse .argp.next ...`) and carries
+them itself, after its public blocks. `bac sync` copies the current version of each local block into the
+source `.cmd` of a bin; CI fails if a bin carries an old copy. In a singlefile the copy from the lib replaces
+the one in the bin, so they must be the same text.
 
 ### 5.4 Arguments (argp, second version)
 
 The first version of `argp` jumps from the bin into the parser and from the parser back into handlers with
-`goto`. That only works when everything is one file. The second version splits the work:
+`goto`. That only works when everything is one file. The second version splits the work, and the handlers of
+existing bins stay as they are:
 
-1. The bin runs the local `:.argp.cap` and gets the raw arguments into `argv[1..argc]`.
-2. The bin calls `argp.cmd :.argp.parse "%~f0"`. argp reads the `:arg[...]` declarations from the bin file,
-   matches `argv[]` against them and leaves a plan: `.argp.h[n]` (handler label), `.argp.v[n]` (its value),
-   positional words back in `argv[]`, and `.argp.err` on a bad option.
-3. The bin runs the local `:.argp.run`, which does `call :<handler>` for each step of the plan.
-4. A handler ends with `@goto :eof`. A handler that ends the program (for example `--help`) sets
-   `.argp.stop=1`; `:.argp.run` stops there and the bin exits with the code it set.
+1. The bin starts with `@goto .argp.parse`, as before.
+2. The local `:.argp.parse` calls `argp.cmd :.argp.begin` (reset, temporary file, read the `:arg[...]`
+   declarations of the bin), then captures each raw argument in the frame of the bin
+   (`rem # %1 #` with echo on) and hands it to `argp.cmd :.argp.cap.post`, which stores it as
+   `.argp.rw[n]` (word, quotes as `{q}`) and `.argp.rk[n]` (kind `p`, `q`, `e` or `j`).
+3. The loop then calls `argp.cmd :.argp.step`. It matches words against the declarations, stores positional
+   words in `argv[]`/`argk[]`, handles bundles (`-ab`), `--` and Windows options (`/O:value`), and comes back
+   with `.argp.hit` (a handler label), `.argp.done` or `.argp.err`.
+4. On a hit the bin runs `call :<handler>`. The handler leaves, as before, through:
+   - `.argp.next`: return to the loop;
+   - `.argp.take` / `.argp.peek` with `.argp.ret`: take or look at the next word, then `goto` back into the handler;
+   - `.argp.stop`: end the program (help, version);
+   - `.argp.need` / `.argp.fail`: print the error and end with `.argp.code`.
+   The last two set `.argp.halt`; the loop sees it and ends the bin through `:.std.err.out`.
+5. On `.argp.done` the loop cleans up and does `goto main`.
 
-Declarations keep their current form, `:arg[-r][--remove]`.
-This change is checked first with a prototype on `whoami` and `bapp`/`bac` before the other bins move.
+A handler must not end the bin by itself (`goto .std.err.out`): it runs inside `call`, so that would only
+return to the loop. Declarations keep their current form, `:arg[-r][--remove]`.
+
+The prototype (`whoami`, `bac`, two test bins) gives the same output, exit codes and environment as the first
+version: in modular form, and as a `bac` singlefile.
 
 ## 6. Dependencies
 
@@ -432,15 +453,18 @@ That costs one request per lookup and is limited to 60 requests an hour without 
 
 ### 10.1 bac
 
-`bac` (formerly `bapp`) builds a singlefile from a bin:
+`bac` (formerly `bapp`) builds a singlefile from a bin: `bac [-o out.bat] source.cmd`.
 
-1. Read `bin/<bin>.cmd`.
-2. For every `call "...\.balib\<pkg>\<lib>.cmd" :<label> args`, find `<label>` in that lib, and replace the line
-   with `call :<label> args`.
-3. Copy into the output every block reached from there, following calls inside the libs as well, once each.
-4. Drop the dispatchers.
-5. Keep local blocks once, at the end of the file.
-6. Write `<bin>.bat`.
+1. Rewrite the source into the output: every `"%~dp0..\..\.balib\<pkg>\<lib>.cmd" :<label>` becomes
+   `:<label>`, and `<pkg>\<lib>` joins the queue unless it was seen before.
+2. Take the next library from the queue, rewrite it the same way (its own calls join the queue), and embed it:
+   every block of the library replaces a block of the same name in the output, or is inserted before the
+   first `:.std.*` block; `:.std.*` blocks are added at the end if the output has none.
+3. Repeat until the queue is empty.
+
+Whole blocks are copied, not only the reached ones: simple, and the same rule `bapp` had.
+The dispatcher is never copied (it is not a block). `bac` can build itself; the singlefile `bac.bat`
+produces byte-identical output to the modular `bac.cmd`.
 
 Other commands:
 
