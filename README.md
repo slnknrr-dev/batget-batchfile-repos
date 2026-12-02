@@ -1,0 +1,87 @@
+# batget-batchfile-repos
+
+Package index of [batget](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin), the package manager of banix. batget finds `*-in-batchfile-for-pm_batget` repositories by itself; this index lists the packages and overrides their records: `<id>/README.md` can set another repository, id, license or any other field. The format is described in [BATGET_RND.md](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin/blob/main/BATGET_RND.md).
+
+По-русски: [README_RU.md](README_RU.md).
+
+## system
+
+| id | summary |
+|---|---|
+| [banix][] | banix itself: batget and the root layout. |
+| [coreutils][] | whoami, id and uname for Windows, with GNU options and messages. |
+| [screenfetch][] | screenfetch for Windows: a system summary beside a logo. |
+
+## users
+
+| id | summary |
+|---|---|
+| [adduser][] | adduser for Windows: Debian-style account creation with questions and defaults. |
+| [shadow][] | useradd and passwd for Windows, with shadow-utils options. |
+
+## net
+
+| id | summary |
+|---|---|
+| [iproute2][] | ip for Windows: devices, addresses, routes and neighbours. |
+| [iptables][] | iptables for Windows: the filter table over Windows Firewall. |
+| [net-tools][] | ifconfig for Windows: show and configure interfaces by Linux-style names. |
+| [wireless-tools][] | iwconfig for Windows: show wireless interfaces and join networks. |
+
+## vendor
+
+| id | summary |
+|---|---|
+| [asus][] | ASUS scripts for banix: keyboard backlight of TUF laptops through ATKACPI, no ASUS software. |
+| [vendor][] | vendor and kbcolors for Windows: find the hardware vendor and run its scripts. |
+
+## compat
+
+| id | summary |
+|---|---|
+| [win][] | Windows commands rebuilt in batch with their own options and messages: choice, clip, forfiles, setx, timeout, where, whoami, WMIC. |
+| [winold][] | Old Windows and Resource Kit commands rebuilt in batch: DelProf, DELTREE, freedisk, kill, sleep, tlist, uptime and more. |
+| [winserv][] | Windows Server commands rebuilt in batch: netdom, oclist, ocsetup, SConfig, scregedit, ServerManagerCmd, srvinfo. |
+
+## dev
+
+| id | summary |
+|---|---|
+| [bac][] | Compiler for banix: builds one batch file from a command and every library it calls. |
+
+## lib
+
+| id | summary |
+|---|---|
+| [acct][] | Local accounts for banix: users, groups, SIDs, domains and profiles. |
+| [argp][] | Argument parser for banix commands: GNU and Windows option styles, raw argument capture, handlers as labels. |
+| [bdb][] | Key=value files for banix: load and save keys by prefix, get, set, delete. |
+| [cim][] | WMI queries for banix: wmic where present, PowerShell otherwise. |
+| [dt][] | Dates and times for banix: day numbers, civil dates, current time, spans. |
+| [ifname][] | Stable Linux-style interface names for Windows adapters: eth0, wlan0, tap0, bnep0, p2p0. |
+
+## License
+
+MIT, see [LICENSE.md](LICENSE.md).
+
+[acct]: https://github.com/slnknrr-dev/acct-lib-in-batchfile-for-pm_batget
+[adduser]: https://github.com/slnknrr-dev/adduser-cli-in-batchfile-for-pm_batget
+[argp]: https://github.com/slnknrr-dev/argp-lib-in-batchfile-for-pm_batget
+[asus]: https://github.com/slnknrr-dev/asus-sys-in-batchfile-for-pm_batget
+[bac]: https://github.com/slnknrr-dev/bac-cli-in-batchfile-for-pm_batget
+[banix]: banix/README.md
+[bdb]: https://github.com/slnknrr-dev/bdb-lib-in-batchfile-for-pm_batget
+[cim]: https://github.com/slnknrr-dev/cim-lib-in-batchfile-for-pm_batget
+[coreutils]: https://github.com/slnknrr-dev/coreutils-cli-in-batchfile-for-pm_batget
+[dt]: https://github.com/slnknrr-dev/dt-lib-in-batchfile-for-pm_batget
+[ifname]: https://github.com/slnknrr-dev/ifname-lib-in-batchfile-for-pm_batget
+[iproute2]: https://github.com/slnknrr-dev/iproute2-cli-in-batchfile-for-pm_batget
+[iptables]: https://github.com/slnknrr-dev/iptables-cli-in-batchfile-for-pm_batget
+[net-tools]: https://github.com/slnknrr-dev/net-tools-cli-in-batchfile-for-pm_batget
+[screenfetch]: https://github.com/slnknrr-dev/screenfetch-cli-in-batchfile-for-pm_batget
+[shadow]: https://github.com/slnknrr-dev/shadow-cli-in-batchfile-for-pm_batget
+[vendor]: https://github.com/slnknrr-dev/vendor-cli-in-batchfile-for-pm_batget
+[win]: https://github.com/slnknrr-dev/win-cli-in-batchfile-for-pm_batget
+[winold]: https://github.com/slnknrr-dev/winold-cli-in-batchfile-for-pm_batget
+[winserv]: https://github.com/slnknrr-dev/winserv-cli-in-batchfile-for-pm_batget
+[wireless-tools]: https://github.com/slnknrr-dev/wireless-tools-cli-in-batchfile-for-pm_batget
