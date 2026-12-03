@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Builds README.md and README_RU.md of the index from the package records.
-# Packages: repositories <id>-<kind>-in-batchfile-for-pm_batget of the owner, plus every override
+# Packages: repositories <id>-<kind>-in-<language>-for-pm_batget of the owner, plus every override
 # <id>/README.md here (its repo field wins). A record is read at the latest release, or at the
 # default branch while there is none. A record that does not parse keeps its previous catalog row.
 set -euo pipefail
 
 OWNER=slnknrr-dev
-SUFFIX=-in-batchfile-for-pm_batget
+SUFFIX=-for-pm_batget
 WORK=$(mktemp -d)
 
 table() { tr -d '\r' < "$1" | awk '/^\| field \| value \|/ { t = 1 } t && /^\|/ { print; next } t { exit }'; }
@@ -19,6 +19,7 @@ oldrow() { [ -f "$1" ] && grep -F "| [$2][] |" "$1" | head -1 | sed 's/^| \[[^]]
 declare -A REPO
 for name in $(gh api --paginate "users/$OWNER/repos?per_page=100" --jq ".[] | select(.name | endswith(\"$SUFFIX\")) | .name"); do
   id=${name%$SUFFIX}
+  case $id in *-in-*) id=${id%-in-*} ;; esac
   for k in cli lib sys meta; do id=${id%-$k}; done
   REPO[$id]=$OWNER/$name
 done
