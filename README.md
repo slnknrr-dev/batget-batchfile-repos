@@ -1,6 +1,6 @@
 # batget-batchfile-repos
 
-Package index of [batget](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin), the package manager of banix. batget finds `*-in-batchfile-for-pm_batget` repositories by itself; this index lists the packages and overrides their records: `<id>/README.md` can set another repository, id, license or any other field. The format is described in [BATGET_RND.md](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin/blob/main/BATGET_RND.md).
+Package index of [batget](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin), the package manager of banix. batget finds `*-for-pm_batget` repositories by itself; this index lists the packages and overrides their records: `<id>/README.md` can set another repository, id, license or any other field. The format is described in [BATGET_RND.md](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin/blob/main/BATGET_RND.md).
 
 The catalog below builds itself: after every package release, every hour, and when an override changes. Packages are checked, built and released by the shared workflow [package.yml](.github/workflows/package.yml).
 
@@ -10,6 +10,7 @@ The catalog below builds itself: after every package release, every hour, and wh
 
 | id | summary |
 |---|---|
+| [ash][] | A POSIX-style command shell for Windows, written in VBScript and shipped as one self-extracting batch file. |
 | [banix][] | A Unix-like userland for Windows, written in batch: the root layout and batget, its package manager. |
 | [coreutils][] | whoami, id and uname for Windows, with GNU options and messages. |
 | [screenfetch][] | screenfetch for Windows: a system summary beside a logo. |
@@ -50,6 +51,7 @@ The catalog below builds itself: after every package release, every hour, and wh
 | id | summary |
 |---|---|
 | [bac][] | Compiler for banix: builds one batch file from a command and every library it calls. |
+| [batpak][] | Packer for banix: puts exe, com, js, vbs, ps1 and any other files into one self-extracting batch file that keeps them in a cache and runs its entry. |
 
 ## lib
 
@@ -69,9 +71,11 @@ MIT, see [LICENSE.md](LICENSE.md).
 [acct]: https://github.com/slnknrr-dev/acct-lib-in-batchfile-for-pm_batget
 [adduser]: https://github.com/slnknrr-dev/adduser-cli-in-batchfile-for-pm_batget
 [argp]: https://github.com/slnknrr-dev/argp-lib-in-batchfile-for-pm_batget
+[ash]: https://github.com/slnknrr-dev/ash-cli-in-vbscript-for-pm_batget
 [asus]: https://github.com/slnknrr-dev/asus-sys-in-batchfile-for-pm_batget
 [bac]: https://github.com/slnknrr-dev/bac-cli-in-batchfile-for-pm_batget
 [banix]: banix/README.md
+[batpak]: https://github.com/slnknrr-dev/batpak-cli-in-batchfile-for-pm_batget
 [bdb]: https://github.com/slnknrr-dev/bdb-lib-in-batchfile-for-pm_batget
 [cim]: https://github.com/slnknrr-dev/cim-lib-in-batchfile-for-pm_batget
 [coreutils]: https://github.com/slnknrr-dev/coreutils-cli-in-batchfile-for-pm_batget

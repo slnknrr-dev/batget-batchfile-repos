@@ -1,6 +1,6 @@
 # batget-batchfile-repos
 
-Индекс пакетов [batget](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin), менеджера пакетов banix. batget находит репозитории `*-in-batchfile-for-pm_batget` сам; этот индекс перечисляет пакеты и переопределяет их записи: `<id>/README.md` может задать другой репозиторий, id, лицензию или любое другое поле. Формат описан в [BATGET_RND.md](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin/blob/main/BATGET_RND.md).
+Индекс пакетов [batget](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin), менеджера пакетов banix. batget находит репозитории `*-for-pm_batget` сам; этот индекс перечисляет пакеты и переопределяет их записи: `<id>/README.md` может задать другой репозиторий, id, лицензию или любое другое поле. Формат описан в [BATGET_RND.md](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin/blob/main/BATGET_RND.md).
 
 Каталог ниже собирается сам: после каждого релиза пакета, раз в час и при изменении переопределения. Сборку и релизы пакетов делает общая workflow [package.yml](.github/workflows/package.yml).
 
@@ -10,6 +10,7 @@ English: [README.md](README.md).
 
 | id | summary |
 |---|---|
+| [ash][] | POSIX-подобная командная оболочка для Windows на VBScript, поставляется одним самораспаковывающимся batch-файлом. |
 | [banix][] | Unix-подобное окружение для Windows на batch: раскладка корня и batget, его менеджер пакетов. |
 | [coreutils][] | whoami, id и uname для Windows, с опциями и сообщениями GNU. |
 | [screenfetch][] | screenfetch для Windows: сводка о системе рядом с логотипом. |
@@ -50,6 +51,7 @@ English: [README.md](README.md).
 | id | summary |
 |---|---|
 | [bac][] | Компилятор banix: собирает один batch-файл из команды и всех библиотек, которые она вызывает. |
+| [batpak][] | Упаковщик banix: кладёт exe, com, js, vbs, ps1 и любые другие файлы в один самораспаковывающийся batch-файл, который держит их в кэше и запускает точку входа. |
 
 ## lib
 
@@ -69,9 +71,11 @@ MIT, см. [LICENSE.md](LICENSE.md).
 [acct]: https://github.com/slnknrr-dev/acct-lib-in-batchfile-for-pm_batget
 [adduser]: https://github.com/slnknrr-dev/adduser-cli-in-batchfile-for-pm_batget
 [argp]: https://github.com/slnknrr-dev/argp-lib-in-batchfile-for-pm_batget
+[ash]: https://github.com/slnknrr-dev/ash-cli-in-vbscript-for-pm_batget
 [asus]: https://github.com/slnknrr-dev/asus-sys-in-batchfile-for-pm_batget
 [bac]: https://github.com/slnknrr-dev/bac-cli-in-batchfile-for-pm_batget
 [banix]: banix/README_RU.md
+[batpak]: https://github.com/slnknrr-dev/batpak-cli-in-batchfile-for-pm_batget
 [bdb]: https://github.com/slnknrr-dev/bdb-lib-in-batchfile-for-pm_batget
 [cim]: https://github.com/slnknrr-dev/cim-lib-in-batchfile-for-pm_batget
 [coreutils]: https://github.com/slnknrr-dev/coreutils-cli-in-batchfile-for-pm_batget
