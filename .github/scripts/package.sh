@@ -85,6 +85,23 @@ if [ "$KIND" = system ]; then
   for b in $BINS; do cmp -s "$b.bat" "$OUT/$b.bat" || fail "$b.bat in the repository is not the build of bin/$b.cmd; rebuild it with bac"; done
 fi
 
+# tests: test/<name>.cmd prints lines that must equal test/<name>.out.
+# They get ROOT (the banix root), LIB (its .balib) and BIN (where the commands are), and run once
+# with the modular commands and once with the built ones.
+export ROOT LIB BIN
+ROOT=$(win "$ROOT"); LIB=$ROOT\\.balib
+MODES=modular; { [ "$KIND" = cli ] || [ "$KIND" = system ]; } && MODES="modular built"
+for t in $(git ls-files 'test/*.cmd'); do
+  name=$(basename "$t" .cmd)
+  [ -f "test/$name.out" ] || continue
+  for mode in $MODES; do
+    if [ "$mode" = modular ]; then BIN=$ROOT\\.babin\\$ID; else BIN=$(win "$OUT"); fi
+    run "cd /d $(win "$PKG/test") && call $name.cmd" > "$WORK/test.$name.$mode.txt" 2>&1 || true
+    if diff <(tr -d '\r' < "test/$name.out") <(tr -d '\r' < "$WORK/test.$name.$mode.txt"); then echo "test $name ($mode): ok"
+    else fail "test $name ($mode) printed other lines than test/$name.out"; fi
+  done
+done
+
 # SHA256SUMS: every installable file, then every built file
 git ls-files | grep -E '^(bin/[^/]+\.cmd|lib/[^/]+\.cmd|[a-z0-9-]+/[^/]+\.ps1|[a-z0-9-]+\.bat)$' | while read -r f; do sha256sum "$f"; done | sed 's/ \*/  /' > "$OUT/SHA256SUMS"
 ( cd "$OUT" && for b in *.bat; do [ -f "$b" ] && [ ! -f "$PKG/$b" ] && sha256sum "$b" | sed 's/ \*/  /'; done ) >> "$OUT/SHA256SUMS" 2>/dev/null || true
