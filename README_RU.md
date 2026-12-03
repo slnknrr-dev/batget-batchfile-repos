@@ -1,6 +1,8 @@
 # batget-batchfile-repos
 
-Индекс пакетов [batget](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin), менеджера пакетов banix. batget находит репозитории `*-in-batchfile-for-pm_batget` сам; этот индекс перечисляет пакеты и переопределяет их записи: `<id>/README.md` может задать другой репозиторий, id, лицензию или любое другое поле. Описание формата — в [BATGET_RND.md](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin/blob/main/BATGET_RND.md).
+Индекс пакетов [batget](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin), менеджера пакетов banix. batget находит репозитории `*-in-batchfile-for-pm_batget` сам; этот индекс перечисляет пакеты и переопределяет их записи: `<id>/README.md` может задать другой репозиторий, id, лицензию или любое другое поле. Формат описан в [BATGET_RND.md](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin/blob/main/BATGET_RND.md).
+
+Каталог ниже собирается сам: после каждого релиза пакета, раз в час и при изменении переопределения. Сборку и релизы пакетов делает общая workflow [package.yml](.github/workflows/package.yml).
 
 English: [README.md](README.md).
 
@@ -8,7 +10,7 @@ English: [README.md](README.md).
 
 | id | summary |
 |---|---|
-| [banix][] | Сам banix: batget и раскладка корня. |
+| [banix][] | Unix-подобное окружение для Windows на batch: раскладка корня и batget, его менеджер пакетов. |
 | [coreutils][] | whoami, id и uname для Windows, с опциями и сообщениями GNU. |
 | [screenfetch][] | screenfetch для Windows: сводка о системе рядом с логотипом. |
 

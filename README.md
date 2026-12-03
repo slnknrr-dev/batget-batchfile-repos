@@ -2,13 +2,15 @@
 
 Package index of [batget](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin), the package manager of banix. batget finds `*-in-batchfile-for-pm_batget` repositories by itself; this index lists the packages and overrides their records: `<id>/README.md` can set another repository, id, license or any other field. The format is described in [BATGET_RND.md](https://github.com/slnknrr-dev/banix-system-in-batchfile-for-sysadmin/blob/main/BATGET_RND.md).
 
+The catalog below builds itself: after every package release, every hour, and when an override changes. Packages are checked, built and released by the shared workflow [package.yml](.github/workflows/package.yml).
+
 По-русски: [README_RU.md](README_RU.md).
 
 ## system
 
 | id | summary |
 |---|---|
-| [banix][] | banix itself: batget and the root layout. |
+| [banix][] | A Unix-like userland for Windows, written in batch: the root layout and batget, its package manager. |
 | [coreutils][] | whoami, id and uname for Windows, with GNU options and messages. |
 | [screenfetch][] | screenfetch for Windows: a system summary beside a logo. |
 

@@ -1,0 +1,42 @@
+name: packages
+
+# Rebuilds the catalog (README.md, README_RU.md) from the README.md records of every package:
+# right after a package release (repository_dispatch from package.yml, needs INDEX_TOKEN there),
+# every hour, when an override changes, and by hand.
+
+on:
+  repository_dispatch:
+    types: [package-released]
+  schedule:
+    - cron: '17 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '*/README.md'
+      - '*/README_RU.md'
+      - '.github/scripts/catalog.sh'
+  workflow_dispatch:
+
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/catalog.sh
+      - name: Commit when it changed
+        run: |
+          git add README.md README_RU.md
+          if git diff --cached --quiet; then echo "catalog unchanged"; exit 0; fi
+          git -c user.name="Yury Slinkin" -c user.email="slnknrr.dev@gmail.com" commit -q -m "Update the catalog"
+          git push -q
+          echo "catalog updated"
