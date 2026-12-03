@@ -58,7 +58,7 @@ case "$KIND" in
 esac
 
 # --- 2. banix root ---
-curl -fsSLo "$WORK/batget.bat" "https://github.com/$OWNER/banix-system-in-batchfile-for-sysadmin/releases/download/$BANIX_TAG/batget.bat"
+curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o "$WORK/batget.bat" "https://github.com/$OWNER/banix-system-in-batchfile-for-sysadmin/releases/download/$BANIX_TAG/batget.bat"
 export BANIX_ROOT; BANIX_ROOT=$(win "$ROOT")
 if [ -n "$USED" ]; then run "$(win "$WORK/batget.bat") -y -L en install $USED" || fail "batget could not install $USED"; fi
 case "$KIND" in
@@ -70,7 +70,7 @@ esac
 HELP=--help; [ "$SHIM" = no ] && HELP=/?
 if [ "$KIND" = cli ] || [ "$KIND" = system ]; then
   if [ "$ID" = bac ]; then BAC=$ROOT/.babin/bac/bac.cmd
-  else BAC=$WORK/bac.bat; curl -fsSLo "$BAC" "https://github.com/$OWNER/bac-cli-in-batchfile-for-pm_batget/releases/download/$BAC_TAG/bac.bat"; fi
+  else BAC=$WORK/bac.bat; curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o "$BAC" "https://github.com/$OWNER/bac-cli-in-batchfile-for-pm_batget/releases/download/$BAC_TAG/bac.bat"; fi
   for src in "$ROOT/.babin/$ID"/*.cmd; do
     n=$(basename "$src" .cmd)
     run "$(win "$src") $HELP" > "$WORK/$n.modular.txt" 2>&1 || { cat "$WORK/$n.modular.txt"; fail "$n $HELP fails"; }
