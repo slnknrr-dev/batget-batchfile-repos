@@ -27,17 +27,24 @@ for f in */README.md; do
   [ -f "$f" ] || continue
   id=${f%/README.md}
   r=$(field repo "$f")
-  [ -n "$r" ] && REPO[$id]=$r
+  if [ -n "$r" ]; then REPO[$id]=$r
+  elif [ "$(field kind "$f")" = meta ]; then REPO[$id]=-   # a meta package lives in the index only
+  fi
 done
 
 declare -A CAT EN RU
 for id in $(printf '%s\n' "${!REPO[@]}" | sort); do
   repo=${REPO[$id]}
+  tag=""
+  d=$WORK/$id; mkdir -p "$d"
+  if [ "$repo" = - ]; then
+    cp "$id/README.md" "$d/README.md"; [ -f "$id/README_RU.md" ] && cp "$id/README_RU.md" "$d/README_RU.md"
+  else
   tag=$(gh release view --repo "$repo" --json tagName --jq .tagName 2>/dev/null || true)
   ref=${tag:+?ref=$tag}
-  d=$WORK/$id; mkdir -p "$d"
   gh api -H 'Accept: application/vnd.github.raw' "repos/$repo/contents/README.md$ref" > "$d/README.md" 2>/dev/null || rm -f "$d/README.md"
   gh api -H 'Accept: application/vnd.github.raw' "repos/$repo/contents/README_RU.md$ref" > "$d/README_RU.md" 2>/dev/null || rm -f "$d/README_RU.md"
+  fi
   if [ ! -s "$d/README.md" ] || [ -z "$(field kind "$d/README.md")" ] || [ -z "$(field version "$d/README.md")" ]; then
     echo "::warning::$id ($repo${tag:+ @ $tag}): no record in README.md; the catalog keeps its previous row"
     en=$(oldrow README.md "$id"); ru=$(oldrow README_RU.md "$id")
