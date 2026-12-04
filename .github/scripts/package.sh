@@ -98,7 +98,7 @@ for t in $(git ls-files 'test/*.cmd'); do
   [ -f "test/$name.out" ] || continue
   for mode in $MODES; do
     if [ "$mode" = modular ]; then BIN=$ROOT\\.babin\\$ID; else BIN=$(win "$OUT"); fi
-    run "cd /d $(win "$PKG/test") && call $name.cmd" > "$WORK/test.$name.$mode.txt" 2>&1 || true
+    run "cd /d $(win "$PKG/test") && call .\\$name.cmd" > "$WORK/test.$name.$mode.txt" 2>&1 || true
     if diff <(tr -d '\r' < "test/$name.out") <(tr -d '\r' < "$WORK/test.$name.$mode.txt"); then echo "test $name ($mode): ok"
     else fail "test $name ($mode) printed other lines than test/$name.out"; fi
   done
