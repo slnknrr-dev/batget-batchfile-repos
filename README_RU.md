@@ -13,7 +13,14 @@ English: [README.md](README.md).
 | [ash][] | POSIX-подобная командная оболочка для Windows на VBScript, поставляется одним самораспаковывающимся batch-файлом. |
 | [banix][] | Unix-подобное окружение для Windows на batch: раскладка корня и batget, его менеджер пакетов. |
 | [coreutils][] | whoami, id и uname для Windows, с опциями и сообщениями GNU. |
+| [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat и realpath для Windows, с опциями и сообщениями GNU, на JScript. |
+| [findutils][] | find и xargs для Windows, с опциями и сообщениями GNU, на JScript. |
+| [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime и top для Windows, с опциями и выводом procps, на JScript. |
 | [screenfetch][] | screenfetch для Windows: сводка о системе рядом с логотипом. |
+| [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes и nproc для Windows, с опциями и сообщениями GNU, на JScript. |
+| [systemd][] | systemctl и journalctl для Windows: службы и журналы событий так, как их показывает systemd. |
+| [textutils][] | cat, grep, sed, cut, tr, sort, uniq, wc, head, tail и tee для Windows, с опциями и сообщениями GNU, на JScript. |
+| [util-linux][] | lsblk, lscpu, lsusb, lspci, last, mount, umount, blkid и dmesg для Windows, с опциями и выводом util-linux, на JScript. |
 
 ## users
 
@@ -26,6 +33,7 @@ English: [README.md](README.md).
 
 | id | summary |
 |---|---|
+| [dnsutils][] | host, dig и hostname для Windows, в форматах BIND и net-tools, на JScript. |
 | [iproute2][] | ip для Windows: устройства, адреса, маршруты и соседи. |
 | [iptables][] | iptables для Windows: таблица filter поверх Windows Firewall. |
 | [net-tools][] | ifconfig для Windows: просмотр и настройка интерфейсов по именам в стиле Linux. |
@@ -63,6 +71,7 @@ English: [README.md](README.md).
 | [cim][] | Запросы WMI для banix: через wmic, если он есть, иначе через PowerShell. |
 | [dt][] | Даты и время для banix: номера дней, календарные даты, текущее время, интервалы. |
 | [ifname][] | Постоянные имена интерфейсов в стиле Linux для адаптеров Windows: eth0, wlan0, tap0, bnep0, p2p0. |
+| [jslib][] | Общая часть команд banix на JScript и сборка, которая упаковывает их в `.bat`. |
 
 ## Лицензия
 
@@ -79,13 +88,22 @@ MIT, см. [LICENSE.md](LICENSE.md).
 [bdb]: https://github.com/slnknrr-dev/bdb-lib-in-batchfile-for-pm_batget
 [cim]: https://github.com/slnknrr-dev/cim-lib-in-batchfile-for-pm_batget
 [coreutils]: https://github.com/slnknrr-dev/coreutils-cli-in-batchfile-for-pm_batget
+[dnsutils]: https://github.com/slnknrr-dev/dnsutils-cli-in-jscript-for-pm_batget
 [dt]: https://github.com/slnknrr-dev/dt-lib-in-batchfile-for-pm_batget
+[fileutils]: https://github.com/slnknrr-dev/fileutils-cli-in-jscript-for-pm_batget
+[findutils]: https://github.com/slnknrr-dev/findutils-cli-in-jscript-for-pm_batget
 [ifname]: https://github.com/slnknrr-dev/ifname-lib-in-batchfile-for-pm_batget
 [iproute2]: https://github.com/slnknrr-dev/iproute2-cli-in-batchfile-for-pm_batget
 [iptables]: https://github.com/slnknrr-dev/iptables-cli-in-batchfile-for-pm_batget
+[jslib]: https://github.com/slnknrr-dev/jslib-lib-in-jscript-for-pm_batget
 [net-tools]: https://github.com/slnknrr-dev/net-tools-cli-in-batchfile-for-pm_batget
+[procps]: https://github.com/slnknrr-dev/procps-cli-in-jscript-for-pm_batget
 [screenfetch]: https://github.com/slnknrr-dev/screenfetch-cli-in-batchfile-for-pm_batget
 [shadow]: https://github.com/slnknrr-dev/shadow-cli-in-batchfile-for-pm_batget
+[shellutils]: https://github.com/slnknrr-dev/shellutils-cli-in-jscript-for-pm_batget
+[systemd]: https://github.com/slnknrr-dev/systemd-cli-in-batchfile-for-pm_batget
+[textutils]: https://github.com/slnknrr-dev/textutils-cli-in-jscript-for-pm_batget
+[util-linux]: https://github.com/slnknrr-dev/util-linux-cli-in-jscript-for-pm_batget
 [vendor]: https://github.com/slnknrr-dev/vendor-cli-in-batchfile-for-pm_batget
 [win]: https://github.com/slnknrr-dev/win-cli-in-batchfile-for-pm_batget
 [winold]: https://github.com/slnknrr-dev/winold-cli-in-batchfile-for-pm_batget

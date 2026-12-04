@@ -13,7 +13,14 @@ The catalog below builds itself: after every package release, every hour, and wh
 | [ash][] | A POSIX-style command shell for Windows, written in VBScript and shipped as one self-extracting batch file. |
 | [banix][] | A Unix-like userland for Windows, written in batch: the root layout and batget, its package manager. |
 | [coreutils][] | whoami, id and uname for Windows, with GNU options and messages. |
+| [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat and realpath for Windows, with GNU options and messages, written in JScript. |
+| [findutils][] | find and xargs for Windows, with GNU options and messages, written in JScript. |
+| [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime and top for Windows, with the options and output of procps, written in JScript. |
 | [screenfetch][] | screenfetch for Windows: a system summary beside a logo. |
+| [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes and nproc for Windows, with GNU options and messages, written in JScript. |
+| [systemd][] | systemctl and journalctl for Windows: services and event logs the way systemd shows them. |
+| [textutils][] | cat, grep, sed, cut, tr, sort, uniq, wc, head, tail and tee for Windows, with GNU options and messages, written in JScript. |
+| [util-linux][] | lsblk, lscpu, lsusb, lspci, last, mount, umount, blkid and dmesg for Windows, with the options and output of util-linux, written in JScript. |
 
 ## users
 
@@ -26,6 +33,7 @@ The catalog below builds itself: after every package release, every hour, and wh
 
 | id | summary |
 |---|---|
+| [dnsutils][] | host, dig and hostname for Windows, in the formats of BIND and net-tools, written in JScript. |
 | [iproute2][] | ip for Windows: devices, addresses, routes and neighbours. |
 | [iptables][] | iptables for Windows: the filter table over Windows Firewall. |
 | [net-tools][] | ifconfig for Windows: show and configure interfaces by Linux-style names. |
@@ -63,6 +71,7 @@ The catalog below builds itself: after every package release, every hour, and wh
 | [cim][] | WMI queries for banix: wmic where present, PowerShell otherwise. |
 | [dt][] | Dates and times for banix: day numbers, civil dates, current time, spans. |
 | [ifname][] | Stable Linux-style interface names for Windows adapters: eth0, wlan0, tap0, bnep0, p2p0. |
+| [jslib][] | The common part of the banix commands written in JScript, and the build that packs them into `.bat` files. |
 
 ## License
 
@@ -79,13 +88,22 @@ MIT, see [LICENSE.md](LICENSE.md).
 [bdb]: https://github.com/slnknrr-dev/bdb-lib-in-batchfile-for-pm_batget
 [cim]: https://github.com/slnknrr-dev/cim-lib-in-batchfile-for-pm_batget
 [coreutils]: https://github.com/slnknrr-dev/coreutils-cli-in-batchfile-for-pm_batget
+[dnsutils]: https://github.com/slnknrr-dev/dnsutils-cli-in-jscript-for-pm_batget
 [dt]: https://github.com/slnknrr-dev/dt-lib-in-batchfile-for-pm_batget
+[fileutils]: https://github.com/slnknrr-dev/fileutils-cli-in-jscript-for-pm_batget
+[findutils]: https://github.com/slnknrr-dev/findutils-cli-in-jscript-for-pm_batget
 [ifname]: https://github.com/slnknrr-dev/ifname-lib-in-batchfile-for-pm_batget
 [iproute2]: https://github.com/slnknrr-dev/iproute2-cli-in-batchfile-for-pm_batget
 [iptables]: https://github.com/slnknrr-dev/iptables-cli-in-batchfile-for-pm_batget
+[jslib]: https://github.com/slnknrr-dev/jslib-lib-in-jscript-for-pm_batget
 [net-tools]: https://github.com/slnknrr-dev/net-tools-cli-in-batchfile-for-pm_batget
+[procps]: https://github.com/slnknrr-dev/procps-cli-in-jscript-for-pm_batget
 [screenfetch]: https://github.com/slnknrr-dev/screenfetch-cli-in-batchfile-for-pm_batget
 [shadow]: https://github.com/slnknrr-dev/shadow-cli-in-batchfile-for-pm_batget
+[shellutils]: https://github.com/slnknrr-dev/shellutils-cli-in-jscript-for-pm_batget
+[systemd]: https://github.com/slnknrr-dev/systemd-cli-in-batchfile-for-pm_batget
+[textutils]: https://github.com/slnknrr-dev/textutils-cli-in-jscript-for-pm_batget
+[util-linux]: https://github.com/slnknrr-dev/util-linux-cli-in-jscript-for-pm_batget
 [vendor]: https://github.com/slnknrr-dev/vendor-cli-in-batchfile-for-pm_batget
 [win]: https://github.com/slnknrr-dev/win-cli-in-batchfile-for-pm_batget
 [winold]: https://github.com/slnknrr-dev/winold-cli-in-batchfile-for-pm_batget
