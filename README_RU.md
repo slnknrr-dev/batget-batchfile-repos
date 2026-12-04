@@ -39,7 +39,7 @@ English: [README.md](README.md).
 | id | summary |
 |---|---|
 | [dnsutils][] | host, dig и hostname для Windows, в форматах BIND и net-tools, на JScript. |
-| [iproute2][] | ip для Windows: устройства, адреса, маршруты и соседи. |
+| [iproute2][] | ip и ss для Windows: устройства, адреса, маршруты, соседи и сокеты. |
 | [iptables][] | iptables для Windows: таблица filter поверх Windows Firewall. |
 | [net][] | Сетевые команды banix одной установкой: интерфейсы, маршруты, сокеты, брандмауэр, Wi-Fi и DNS. |
 | [net-tools][] | ifconfig для Windows: просмотр и настройка интерфейсов по именам в стиле Linux. |

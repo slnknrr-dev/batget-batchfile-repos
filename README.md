@@ -39,7 +39,7 @@ The catalog below builds itself: after every package release, every hour, and wh
 | id | summary |
 |---|---|
 | [dnsutils][] | host, dig and hostname for Windows, in the formats of BIND and net-tools, written in JScript. |
-| [iproute2][] | ip for Windows: devices, addresses, routes and neighbours. |
+| [iproute2][] | ip and ss for Windows: devices, addresses, routes, neighbours and sockets. |
 | [iptables][] | iptables for Windows: the filter table over Windows Firewall. |
 | [net][] | The network commands of banix in one install: interfaces, routes, sockets, firewall, Wi-Fi and DNS. |
 | [net-tools][] | ifconfig for Windows: show and configure interfaces by Linux-style names. |
