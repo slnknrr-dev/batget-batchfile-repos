@@ -52,7 +52,8 @@ if [ "$KIND" = cli ] || [ "$KIND" = lib ]; then
   for d in $DEPS; do [[ " $USED " == *" $d "* ]] || fail "depends lists $d, but the code never calls it"; done
 fi
 case "$KIND" in
-  cli|system) for b in $BINS; do [ -f "bin/$b.cmd" ] || fail "bin lists $b, but bin/$b.cmd is missing"; done ;;
+  cli|system) for b in $BINS; do [ -f "bin/$b.cmd" ] || fail "bin lists $b, but bin/$b.cmd is missing"; done
+    for f in $(field src README.md); do [ -f "src/$f" ] || fail "src lists $f, but src/$f is missing"; done ;;
   lib) for l in $(field lib README.md); do [ -f "lib/$l.cmd" ] || fail "lib lists $l, but lib/$l.cmd is missing"; done ;;
   sys) for f in $(field files README.md); do [ -f "$f" ] || fail "files lists $f, but it is missing"; done ;;
 esac
@@ -62,7 +63,8 @@ curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o "$WORK/batget.bat" "h
 export BANIX_ROOT; BANIX_ROOT=$(win "$ROOT")
 if [ -n "$USED" ]; then run "$(win "$WORK/batget.bat") -y -L en install $USED" || fail "batget could not install $USED"; fi
 case "$KIND" in
-  cli|system) mkdir -p "$ROOT/.babin/$ID"; cp bin/*.cmd "$ROOT/.babin/$ID/" ;;
+  cli|system) mkdir -p "$ROOT/.babin/$ID"; cp bin/*.cmd "$ROOT/.babin/$ID/"
+    for f in $(field src README.md); do cp "src/$f" "$ROOT/.babin/$ID/"; done ;;
   lib) mkdir -p "$ROOT/.balib/$ID"; cp lib/*.cmd "$ROOT/.balib/$ID/" ;;
 esac
 
@@ -103,7 +105,7 @@ for t in $(git ls-files 'test/*.cmd'); do
 done
 
 # SHA256SUMS: every installable file, then every built file
-git ls-files | grep -E '^(bin/[^/]+\.cmd|lib/[^/]+\.cmd|[a-z0-9-]+/[^/]+\.ps1|[a-z0-9-]+\.bat)$' | while read -r f; do sha256sum "$f"; done | sed 's/ \*/  /' > "$OUT/SHA256SUMS"
+git ls-files | grep -E '^(bin/[^/]+\.cmd|src/[^/]+|lib/[^/]+\.cmd|[a-z0-9-]+/[^/]+\.ps1|[a-z0-9-]+\.bat)$' | while read -r f; do sha256sum "$f"; done | sed 's/ \*/  /' > "$OUT/SHA256SUMS"
 ( cd "$OUT" && for b in *.bat; do [ -f "$b" ] && [ ! -f "$PKG/$b" ] && sha256sum "$b" | sed 's/ \*/  /'; done ) >> "$OUT/SHA256SUMS" 2>/dev/null || true
 cat "$OUT/SHA256SUMS"
 
