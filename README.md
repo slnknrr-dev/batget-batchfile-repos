@@ -13,20 +13,20 @@ A package may be written in several languages: repositories `<id>-<kind>-in-<lan
 | id | summary | implementations |
 |---|---|---|
 | [archive][] | tar, zip and unzip for Windows, through the tar of Windows (bsdtar), with the options and messages people know. | batchfile 0.1.0 |
-| [ash][] | A POSIX-style command shell for Windows, written in VBScript and shipped as one self-extracting batch file. | vbscript 0.1.2 |
-| [banix][] | A Unix-like userland for Windows, written in batch: the root layout and batget, its package manager. | batchfile 0.1.5 |
+| [ash][] | A POSIX-style command shell for Windows, written in VBScript and shipped as one self-extracting batch file. | vbscript 0.2.0 |
+| [banix][] | A Unix-like userland for Windows, written in batch: the root layout and batget, its package manager. | batchfile 0.2.0 |
 | [base][] | The everyday commands of banix in one install: a shell, files, text, processes and searching. | meta |
 | [coreutils][] | whoami, id and uname for Windows, with GNU options and messages. | batchfile 0.1.1 |
-| [cron][] | crontab for Windows: cron jobs as tasks of the Task Scheduler, written in JScript. | jscript 0.1.0 |
-| [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat and realpath for Windows, with GNU options and messages, written in JScript. | jscript 0.1.0 |
-| [findutils][] | find and xargs for Windows, with GNU options and messages, written in JScript. | jscript 0.1.0 |
+| [cron][] | crontab for Windows: cron jobs as tasks of the Task Scheduler, written in JScript. | jscript 0.2.0 |
+| [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat and realpath for Windows, with GNU options and messages, written in JScript. | jscript 0.2.0 |
+| [findutils][] | find and xargs for Windows, with GNU options and messages, written in JScript. | jscript 0.2.0 |
 | [man][] | man, apropos and which for Windows: the descriptions of banix packages, and where a command comes from. | batchfile 0.1.0 |
-| [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime and top for Windows, with the options and output of procps, written in JScript. | jscript 0.1.0 |
+| [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime and top for Windows, with the options and output of procps, written in JScript. | jscript 0.2.0 |
 | [screenfetch][] | screenfetch for Windows: a system summary beside a logo. | batchfile 0.1.1 |
-| [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes and nproc for Windows, with GNU options and messages, written in JScript. | jscript 0.1.0 |
+| [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes and nproc for Windows, with GNU options and messages, written in JScript. | jscript 0.2.0 |
 | [systemd][] | systemctl and journalctl for Windows: services and event logs the way systemd shows them. | batchfile 0.1.0 |
-| [textutils][] | cat, grep, sed, cut, tr, sort, uniq, wc, head, tail and tee for Windows, with GNU options and messages, written in JScript. | jscript 0.2.0 |
-| [util-linux][] | lsblk, lscpu, lsusb, lspci, last, mount, umount, blkid and dmesg for Windows, with the options and output of util-linux, written in JScript. | jscript 0.1.0 |
+| [textutils][] | cat, grep, sed, cut, tr, sort, uniq, wc, head, tail and tee for Windows, with GNU options and messages, written in JScript. | jscript 0.3.0 |
+| [util-linux][] | lsblk, lscpu, lsusb, lspci, last, mount, umount, blkid and dmesg for Windows, with the options and output of util-linux, written in JScript. | jscript 0.2.0 |
 
 ## users
 
@@ -40,7 +40,7 @@ A package may be written in several languages: repositories `<id>-<kind>-in-<lan
 
 | id | summary | implementations |
 |---|---|---|
-| [dnsutils][] | host, dig and hostname for Windows, in the formats of BIND and net-tools, written in JScript. | jscript 0.1.0 |
+| [dnsutils][] | host, dig and hostname for Windows, in the formats of BIND and net-tools, written in JScript. | jscript 0.2.0 |
 | [iproute2][] | ip and ss for Windows: devices, addresses, routes, neighbours and sockets. | batchfile 0.2.0 |
 | [iptables][] | iptables for Windows: the filter table over Windows Firewall. | batchfile 0.1.1 |
 | [net][] | The network commands of banix in one install: interfaces, routes, sockets, firewall, Wi-Fi and DNS. | meta |
@@ -68,7 +68,7 @@ A package may be written in several languages: repositories `<id>-<kind>-in-<lan
 |---|---|---|
 | [bac][] | Compiler for banix: builds one batch file from a command and every library it calls. | batchfile 0.1.1 |
 | [batpak][] | Packer for banix: puts exe, com, js, vbs, ps1 and any other files into one self-extracting batch file that keeps them in a cache and runs its entry. | batchfile 0.1.2 |
-| [diffutils][] | diff, cmp and patch for Windows, with GNU options and messages, written in JScript. | jscript 0.1.0 |
+| [diffutils][] | diff, cmp and patch for Windows, with GNU options and messages, written in JScript. | jscript 0.2.0 |
 
 ## lib
 
