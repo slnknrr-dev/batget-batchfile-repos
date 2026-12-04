@@ -17,17 +17,17 @@ English: [README.md](README.md).
 | [banix][] | Unix-подобное окружение для Windows на batch: раскладка корня и batget, его менеджер пакетов. | batchfile 0.2.1 |
 | [base][] | Повседневные команды banix одной установкой: оболочка, файлы, текст, процессы и поиск. | meta |
 | [coreutils][] | whoami, id и uname для Windows, с опциями и сообщениями GNU. | batchfile 0.1.1 |
-| [cron][] | crontab для Windows: задания cron как задачи Планировщика заданий, на JScript. | jscript 0.2.0 |
-| [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat и realpath для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.0 |
-| [findutils][] | find и xargs для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.0 |
-| [journald][] | journalctl для Windows: журналы событий System и Application так, как journalctl показывает journal, на JScript. | jscript 0.1.0 |
+| [cron][] | crontab для Windows: задания cron как задачи Планировщика заданий, на JScript. | jscript 0.2.1 |
+| [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat и realpath для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.1 |
+| [findutils][] | find и xargs для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.1 |
+| [journald][] | journalctl для Windows: журналы событий System и Application так, как journalctl показывает journal, на JScript. | jscript 0.1.1 |
 | [man][] | man, apropos и which для Windows: описания пакетов banix и то, откуда берётся команда. | batchfile 0.1.0 |
-| [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime и top для Windows, с опциями и выводом procps, на JScript. | jscript 0.2.0 |
+| [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime и top для Windows, с опциями и выводом procps, на JScript. | jscript 0.2.1 |
 | [screenfetch][] | screenfetch для Windows: сводка о системе рядом с логотипом. | batchfile 0.1.1 |
-| [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes и nproc для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.0 |
+| [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes и nproc для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.1 |
 | [systemd][] | systemctl для Windows: службы так, как их показывает systemd, на batch. | batchfile 0.2.0 |
-| [textutils][] | cat, grep, sed, cut, tr, sort, uniq, wc, head, tail и tee для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.3.0 |
-| [util-linux][] | lsblk, lscpu, lsusb, lspci, last, mount, umount, blkid и dmesg для Windows, с опциями и выводом util-linux, на JScript. | jscript 0.2.0 |
+| [textutils][] | cat, grep, sed, cut, tr, sort, uniq, wc, head, tail и tee для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.3.1 |
+| [util-linux][] | lsblk, lscpu, lsusb, lspci, last, mount, umount, blkid и dmesg для Windows, с опциями и выводом util-linux, на JScript. | jscript 0.2.1 |
 
 ## users
 
@@ -41,7 +41,7 @@ English: [README.md](README.md).
 
 | id | описание | реализации |
 |---|---|---|
-| [dnsutils][] | host, dig и hostname для Windows, в форматах BIND и net-tools, на JScript. | jscript 0.2.0 |
+| [dnsutils][] | host, dig и hostname для Windows, в форматах BIND и net-tools, на JScript. | jscript 0.2.1 |
 | [iproute2][] | ip и ss для Windows: устройства, адреса, маршруты, соседи и сокеты. | batchfile 0.2.0 |
 | [iptables][] | iptables для Windows: таблица filter поверх Windows Firewall. | batchfile 0.1.1 |
 | [net][] | Сетевые команды banix одной установкой: интерфейсы, маршруты, сокеты, брандмауэр, Wi-Fi и DNS. | meta |
@@ -69,7 +69,7 @@ English: [README.md](README.md).
 |---|---|---|
 | [bac][] | Компилятор banix: собирает один batch-файл из команды и всех библиотек, которые она вызывает. | batchfile 0.1.1 |
 | [batpak][] | Упаковщик banix: кладёт exe, com, js, vbs, ps1 и любые другие файлы в один самораспаковывающийся batch-файл, который держит их в кэше и запускает точку входа. | batchfile 0.1.2 |
-| [diffutils][] | diff, cmp и patch для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.0 |
+| [diffutils][] | diff, cmp и patch для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.1 |
 
 ## lib
 
@@ -81,7 +81,7 @@ English: [README.md](README.md).
 | [cim][] | Запросы WMI для banix: через wmic, если он есть, иначе через PowerShell. | batchfile 0.1.0 |
 | [dt][] | Даты и время для banix: номера дней, календарные даты, текущее время, интервалы. | batchfile 0.1.0 |
 | [ifname][] | Постоянные имена интерфейсов в стиле Linux для адаптеров Windows: eth0, wlan0, tap0, bnep0, p2p0. | batchfile 0.1.0 |
-| [jslib][] | Общая часть команд banix на JScript и сборка, которая их проверяет, тестирует и выпускает. | jscript 0.2.0 |
+| [jslib][] | Общая часть команд banix на JScript и сборка, которая их проверяет, тестирует и выпускает. | jscript 0.2.1 |
 
 ## Лицензия
 
