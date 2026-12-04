@@ -10,11 +10,15 @@ The catalog below builds itself: after every package release, every hour, and wh
 
 | id | summary |
 |---|---|
+| [archive][] | tar, zip and unzip for Windows, through the tar of Windows (bsdtar), with the options and messages people know. |
 | [ash][] | A POSIX-style command shell for Windows, written in VBScript and shipped as one self-extracting batch file. |
 | [banix][] | A Unix-like userland for Windows, written in batch: the root layout and batget, its package manager. |
+| [base][] | The everyday commands of banix in one install: a shell, files, text, processes and searching. |
 | [coreutils][] | whoami, id and uname for Windows, with GNU options and messages. |
+| [cron][] | crontab for Windows: cron jobs as tasks of the Task Scheduler, written in JScript. |
 | [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat and realpath for Windows, with GNU options and messages, written in JScript. |
 | [findutils][] | find and xargs for Windows, with GNU options and messages, written in JScript. |
+| [man][] | man, apropos and which for Windows: the descriptions of banix packages, and where a command comes from. |
 | [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime and top for Windows, with the options and output of procps, written in JScript. |
 | [screenfetch][] | screenfetch for Windows: a system summary beside a logo. |
 | [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes and nproc for Windows, with GNU options and messages, written in JScript. |
@@ -28,6 +32,7 @@ The catalog below builds itself: after every package release, every hour, and wh
 |---|---|
 | [adduser][] | adduser for Windows: Debian-style account creation with questions and defaults. |
 | [shadow][] | useradd and passwd for Windows, with shadow-utils options. |
+| [sudo][] | sudo and su for Windows: run a command as administrator and see its output in the same console. |
 
 ## net
 
@@ -36,6 +41,7 @@ The catalog below builds itself: after every package release, every hour, and wh
 | [dnsutils][] | host, dig and hostname for Windows, in the formats of BIND and net-tools, written in JScript. |
 | [iproute2][] | ip for Windows: devices, addresses, routes and neighbours. |
 | [iptables][] | iptables for Windows: the filter table over Windows Firewall. |
+| [net][] | The network commands of banix in one install: interfaces, routes, sockets, firewall, Wi-Fi and DNS. |
 | [net-tools][] | ifconfig for Windows: show and configure interfaces by Linux-style names. |
 | [wireless-tools][] | iwconfig for Windows: show wireless interfaces and join networks. |
 
@@ -60,6 +66,7 @@ The catalog below builds itself: after every package release, every hour, and wh
 |---|---|
 | [bac][] | Compiler for banix: builds one batch file from a command and every library it calls. |
 | [batpak][] | Packer for banix: puts exe, com, js, vbs, ps1 and any other files into one self-extracting batch file that keeps them in a cache and runs its entry. |
+| [diffutils][] | diff, cmp and patch for Windows, with GNU options and messages, written in JScript. |
 
 ## lib
 
@@ -79,15 +86,19 @@ MIT, see [LICENSE.md](LICENSE.md).
 
 [acct]: https://github.com/slnknrr-dev/acct-lib-in-batchfile-for-pm_batget
 [adduser]: https://github.com/slnknrr-dev/adduser-cli-in-batchfile-for-pm_batget
+[archive]: https://github.com/slnknrr-dev/archive-cli-in-batchfile-for-pm_batget
 [argp]: https://github.com/slnknrr-dev/argp-lib-in-batchfile-for-pm_batget
 [ash]: https://github.com/slnknrr-dev/ash-cli-in-vbscript-for-pm_batget
 [asus]: https://github.com/slnknrr-dev/asus-sys-in-batchfile-for-pm_batget
 [bac]: https://github.com/slnknrr-dev/bac-cli-in-batchfile-for-pm_batget
 [banix]: banix/README.md
+[base]: base/README.md
 [batpak]: https://github.com/slnknrr-dev/batpak-cli-in-batchfile-for-pm_batget
 [bdb]: https://github.com/slnknrr-dev/bdb-lib-in-batchfile-for-pm_batget
 [cim]: https://github.com/slnknrr-dev/cim-lib-in-batchfile-for-pm_batget
 [coreutils]: https://github.com/slnknrr-dev/coreutils-cli-in-batchfile-for-pm_batget
+[cron]: https://github.com/slnknrr-dev/cron-cli-in-jscript-for-pm_batget
+[diffutils]: https://github.com/slnknrr-dev/diffutils-cli-in-jscript-for-pm_batget
 [dnsutils]: https://github.com/slnknrr-dev/dnsutils-cli-in-jscript-for-pm_batget
 [dt]: https://github.com/slnknrr-dev/dt-lib-in-batchfile-for-pm_batget
 [fileutils]: https://github.com/slnknrr-dev/fileutils-cli-in-jscript-for-pm_batget
@@ -96,11 +107,14 @@ MIT, see [LICENSE.md](LICENSE.md).
 [iproute2]: https://github.com/slnknrr-dev/iproute2-cli-in-batchfile-for-pm_batget
 [iptables]: https://github.com/slnknrr-dev/iptables-cli-in-batchfile-for-pm_batget
 [jslib]: https://github.com/slnknrr-dev/jslib-lib-in-jscript-for-pm_batget
+[man]: https://github.com/slnknrr-dev/man-cli-in-batchfile-for-pm_batget
+[net]: net/README.md
 [net-tools]: https://github.com/slnknrr-dev/net-tools-cli-in-batchfile-for-pm_batget
 [procps]: https://github.com/slnknrr-dev/procps-cli-in-jscript-for-pm_batget
 [screenfetch]: https://github.com/slnknrr-dev/screenfetch-cli-in-batchfile-for-pm_batget
 [shadow]: https://github.com/slnknrr-dev/shadow-cli-in-batchfile-for-pm_batget
 [shellutils]: https://github.com/slnknrr-dev/shellutils-cli-in-jscript-for-pm_batget
+[sudo]: https://github.com/slnknrr-dev/sudo-cli-in-batchfile-for-pm_batget
 [systemd]: https://github.com/slnknrr-dev/systemd-cli-in-batchfile-for-pm_batget
 [textutils]: https://github.com/slnknrr-dev/textutils-cli-in-jscript-for-pm_batget
 [util-linux]: https://github.com/slnknrr-dev/util-linux-cli-in-jscript-for-pm_batget

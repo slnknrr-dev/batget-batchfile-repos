@@ -10,11 +10,15 @@ English: [README.md](README.md).
 
 | id | summary |
 |---|---|
+| [archive][] | tar, zip и unzip для Windows через tar из Windows (bsdtar), с привычными опциями и сообщениями. |
 | [ash][] | POSIX-подобная командная оболочка для Windows на VBScript, поставляется одним самораспаковывающимся batch-файлом. |
 | [banix][] | Unix-подобное окружение для Windows на batch: раскладка корня и batget, его менеджер пакетов. |
+| [base][] | Повседневные команды banix одной установкой: оболочка, файлы, текст, процессы и поиск. |
 | [coreutils][] | whoami, id и uname для Windows, с опциями и сообщениями GNU. |
+| [cron][] | crontab для Windows: задания cron как задачи Планировщика заданий, на JScript. |
 | [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat и realpath для Windows, с опциями и сообщениями GNU, на JScript. |
 | [findutils][] | find и xargs для Windows, с опциями и сообщениями GNU, на JScript. |
+| [man][] | man, apropos и which для Windows: описания пакетов banix и то, откуда берётся команда. |
 | [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime и top для Windows, с опциями и выводом procps, на JScript. |
 | [screenfetch][] | screenfetch для Windows: сводка о системе рядом с логотипом. |
 | [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes и nproc для Windows, с опциями и сообщениями GNU, на JScript. |
@@ -28,6 +32,7 @@ English: [README.md](README.md).
 |---|---|
 | [adduser][] | adduser для Windows: создание учётной записи в стиле Debian, с вопросами и значениями по умолчанию. |
 | [shadow][] | useradd и passwd для Windows, с опциями shadow-utils. |
+| [sudo][] | sudo и su для Windows: выполнить команду от имени администратора и увидеть её вывод в той же консоли. |
 
 ## net
 
@@ -36,6 +41,7 @@ English: [README.md](README.md).
 | [dnsutils][] | host, dig и hostname для Windows, в форматах BIND и net-tools, на JScript. |
 | [iproute2][] | ip для Windows: устройства, адреса, маршруты и соседи. |
 | [iptables][] | iptables для Windows: таблица filter поверх Windows Firewall. |
+| [net][] | Сетевые команды banix одной установкой: интерфейсы, маршруты, сокеты, брандмауэр, Wi-Fi и DNS. |
 | [net-tools][] | ifconfig для Windows: просмотр и настройка интерфейсов по именам в стиле Linux. |
 | [wireless-tools][] | iwconfig для Windows: беспроводные интерфейсы и подключение к сетям. |
 
@@ -60,6 +66,7 @@ English: [README.md](README.md).
 |---|---|
 | [bac][] | Компилятор banix: собирает один batch-файл из команды и всех библиотек, которые она вызывает. |
 | [batpak][] | Упаковщик banix: кладёт exe, com, js, vbs, ps1 и любые другие файлы в один самораспаковывающийся batch-файл, который держит их в кэше и запускает точку входа. |
+| [diffutils][] | diff, cmp и patch для Windows, с опциями и сообщениями GNU, на JScript. |
 
 ## lib
 
@@ -79,15 +86,19 @@ MIT, см. [LICENSE.md](LICENSE.md).
 
 [acct]: https://github.com/slnknrr-dev/acct-lib-in-batchfile-for-pm_batget
 [adduser]: https://github.com/slnknrr-dev/adduser-cli-in-batchfile-for-pm_batget
+[archive]: https://github.com/slnknrr-dev/archive-cli-in-batchfile-for-pm_batget
 [argp]: https://github.com/slnknrr-dev/argp-lib-in-batchfile-for-pm_batget
 [ash]: https://github.com/slnknrr-dev/ash-cli-in-vbscript-for-pm_batget
 [asus]: https://github.com/slnknrr-dev/asus-sys-in-batchfile-for-pm_batget
 [bac]: https://github.com/slnknrr-dev/bac-cli-in-batchfile-for-pm_batget
 [banix]: banix/README_RU.md
+[base]: base/README_RU.md
 [batpak]: https://github.com/slnknrr-dev/batpak-cli-in-batchfile-for-pm_batget
 [bdb]: https://github.com/slnknrr-dev/bdb-lib-in-batchfile-for-pm_batget
 [cim]: https://github.com/slnknrr-dev/cim-lib-in-batchfile-for-pm_batget
 [coreutils]: https://github.com/slnknrr-dev/coreutils-cli-in-batchfile-for-pm_batget
+[cron]: https://github.com/slnknrr-dev/cron-cli-in-jscript-for-pm_batget
+[diffutils]: https://github.com/slnknrr-dev/diffutils-cli-in-jscript-for-pm_batget
 [dnsutils]: https://github.com/slnknrr-dev/dnsutils-cli-in-jscript-for-pm_batget
 [dt]: https://github.com/slnknrr-dev/dt-lib-in-batchfile-for-pm_batget
 [fileutils]: https://github.com/slnknrr-dev/fileutils-cli-in-jscript-for-pm_batget
@@ -96,11 +107,14 @@ MIT, см. [LICENSE.md](LICENSE.md).
 [iproute2]: https://github.com/slnknrr-dev/iproute2-cli-in-batchfile-for-pm_batget
 [iptables]: https://github.com/slnknrr-dev/iptables-cli-in-batchfile-for-pm_batget
 [jslib]: https://github.com/slnknrr-dev/jslib-lib-in-jscript-for-pm_batget
+[man]: https://github.com/slnknrr-dev/man-cli-in-batchfile-for-pm_batget
+[net]: net/README_RU.md
 [net-tools]: https://github.com/slnknrr-dev/net-tools-cli-in-batchfile-for-pm_batget
 [procps]: https://github.com/slnknrr-dev/procps-cli-in-jscript-for-pm_batget
 [screenfetch]: https://github.com/slnknrr-dev/screenfetch-cli-in-batchfile-for-pm_batget
 [shadow]: https://github.com/slnknrr-dev/shadow-cli-in-batchfile-for-pm_batget
 [shellutils]: https://github.com/slnknrr-dev/shellutils-cli-in-jscript-for-pm_batget
+[sudo]: https://github.com/slnknrr-dev/sudo-cli-in-batchfile-for-pm_batget
 [systemd]: https://github.com/slnknrr-dev/systemd-cli-in-batchfile-for-pm_batget
 [textutils]: https://github.com/slnknrr-dev/textutils-cli-in-jscript-for-pm_batget
 [util-linux]: https://github.com/slnknrr-dev/util-linux-cli-in-jscript-for-pm_batget
