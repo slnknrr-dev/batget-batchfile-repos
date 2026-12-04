@@ -4,81 +4,83 @@ Package index of [batget](https://github.com/slnknrr-dev/banix-system-in-batchfi
 
 The catalog below builds itself: after every package release, every hour, and when an override changes. Packages are checked, built and released by the shared workflow [package.yml](.github/workflows/package.yml).
 
+A package may be written in several languages: repositories `<id>-<kind>-in-<language>-for-pm_batget` of one name are its implementations. batget installs the sources of the newest release; of equal versions it takes batchfile, then vbscript, jscript, powershell, skipping what Windows there cannot run. The implementations column lists every released one.
+
 По-русски: [README_RU.md](README_RU.md).
 
 ## system
 
-| id | summary |
-|---|---|
-| [archive][] | tar, zip and unzip for Windows, through the tar of Windows (bsdtar), with the options and messages people know. |
-| [ash][] | A POSIX-style command shell for Windows, written in VBScript and shipped as one self-extracting batch file. |
-| [banix][] | A Unix-like userland for Windows, written in batch: the root layout and batget, its package manager. |
-| [base][] | The everyday commands of banix in one install: a shell, files, text, processes and searching. |
-| [coreutils][] | whoami, id and uname for Windows, with GNU options and messages. |
-| [cron][] | crontab for Windows: cron jobs as tasks of the Task Scheduler, written in JScript. |
-| [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat and realpath for Windows, with GNU options and messages, written in JScript. |
-| [findutils][] | find and xargs for Windows, with GNU options and messages, written in JScript. |
-| [man][] | man, apropos and which for Windows: the descriptions of banix packages, and where a command comes from. |
-| [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime and top for Windows, with the options and output of procps, written in JScript. |
-| [screenfetch][] | screenfetch for Windows: a system summary beside a logo. |
-| [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes and nproc for Windows, with GNU options and messages, written in JScript. |
-| [systemd][] | systemctl and journalctl for Windows: services and event logs the way systemd shows them. |
-| [textutils][] | cat, grep, sed, cut, tr, sort, uniq, wc, head, tail and tee for Windows, with GNU options and messages, written in JScript. |
-| [util-linux][] | lsblk, lscpu, lsusb, lspci, last, mount, umount, blkid and dmesg for Windows, with the options and output of util-linux, written in JScript. |
+| id | summary | implementations |
+|---|---|---|
+| [archive][] | tar, zip and unzip for Windows, through the tar of Windows (bsdtar), with the options and messages people know. | batchfile 0.1.0 |
+| [ash][] | A POSIX-style command shell for Windows, written in VBScript and shipped as one self-extracting batch file. | vbscript 0.1.2 |
+| [banix][] | A Unix-like userland for Windows, written in batch: the root layout and batget, its package manager. | batchfile 0.1.5 |
+| [base][] | The everyday commands of banix in one install: a shell, files, text, processes and searching. | meta |
+| [coreutils][] | whoami, id and uname for Windows, with GNU options and messages. | batchfile 0.1.1 |
+| [cron][] | crontab for Windows: cron jobs as tasks of the Task Scheduler, written in JScript. | jscript 0.1.0 |
+| [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat and realpath for Windows, with GNU options and messages, written in JScript. | jscript 0.1.0 |
+| [findutils][] | find and xargs for Windows, with GNU options and messages, written in JScript. | jscript 0.1.0 |
+| [man][] | man, apropos and which for Windows: the descriptions of banix packages, and where a command comes from. | batchfile 0.1.0 |
+| [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime and top for Windows, with the options and output of procps, written in JScript. | jscript 0.1.0 |
+| [screenfetch][] | screenfetch for Windows: a system summary beside a logo. | batchfile 0.1.1 |
+| [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes and nproc for Windows, with GNU options and messages, written in JScript. | jscript 0.1.0 |
+| [systemd][] | systemctl and journalctl for Windows: services and event logs the way systemd shows them. | batchfile 0.1.0 |
+| [textutils][] | cat, grep, sed, cut, tr, sort, uniq, wc, head, tail and tee for Windows, with GNU options and messages, written in JScript. | jscript 0.2.0 |
+| [util-linux][] | lsblk, lscpu, lsusb, lspci, last, mount, umount, blkid and dmesg for Windows, with the options and output of util-linux, written in JScript. | jscript 0.1.0 |
 
 ## users
 
-| id | summary |
-|---|---|
-| [adduser][] | adduser for Windows: Debian-style account creation with questions and defaults. |
-| [shadow][] | useradd and passwd for Windows, with shadow-utils options. |
-| [sudo][] | sudo and su for Windows: run a command as administrator and see its output in the same console. |
+| id | summary | implementations |
+|---|---|---|
+| [adduser][] | adduser for Windows: Debian-style account creation with questions and defaults. | batchfile 0.1.1 |
+| [shadow][] | useradd and passwd for Windows, with shadow-utils options. | batchfile 0.1.1 |
+| [sudo][] | sudo and su for Windows: run a command as administrator and see its output in the same console. | batchfile 0.1.0 |
 
 ## net
 
-| id | summary |
-|---|---|
-| [dnsutils][] | host, dig and hostname for Windows, in the formats of BIND and net-tools, written in JScript. |
-| [iproute2][] | ip and ss for Windows: devices, addresses, routes, neighbours and sockets. |
-| [iptables][] | iptables for Windows: the filter table over Windows Firewall. |
-| [net][] | The network commands of banix in one install: interfaces, routes, sockets, firewall, Wi-Fi and DNS. |
-| [net-tools][] | ifconfig for Windows: show and configure interfaces by Linux-style names. |
-| [wireless-tools][] | iwconfig for Windows: show wireless interfaces and join networks. |
+| id | summary | implementations |
+|---|---|---|
+| [dnsutils][] | host, dig and hostname for Windows, in the formats of BIND and net-tools, written in JScript. | jscript 0.1.0 |
+| [iproute2][] | ip and ss for Windows: devices, addresses, routes, neighbours and sockets. | batchfile 0.2.0 |
+| [iptables][] | iptables for Windows: the filter table over Windows Firewall. | batchfile 0.1.1 |
+| [net][] | The network commands of banix in one install: interfaces, routes, sockets, firewall, Wi-Fi and DNS. | meta |
+| [net-tools][] | ifconfig for Windows: show and configure interfaces by Linux-style names. | batchfile 0.1.1 |
+| [wireless-tools][] | iwconfig for Windows: show wireless interfaces and join networks. | batchfile 0.1.1 |
 
 ## vendor
 
-| id | summary |
-|---|---|
-| [asus][] | ASUS scripts for banix: keyboard backlight of TUF laptops through ATKACPI, no ASUS software. |
-| [vendor][] | vendor and kbcolors for Windows: find the hardware vendor and run its scripts. |
+| id | summary | implementations |
+|---|---|---|
+| [asus][] | ASUS scripts for banix: keyboard backlight of TUF laptops through ATKACPI, no ASUS software. | batchfile 0.1.0 |
+| [vendor][] | vendor and kbcolors for Windows: find the hardware vendor and run its scripts. | batchfile 0.1.1 |
 
 ## compat
 
-| id | summary |
-|---|---|
-| [win][] | Windows commands rebuilt in batch with their own options and messages: choice, clip, forfiles, setx, timeout, where, whoami, WMIC. |
-| [winold][] | Old Windows and Resource Kit commands rebuilt in batch: DelProf, DELTREE, freedisk, kill, sleep, tlist, uptime and more. |
-| [winserv][] | Windows Server commands rebuilt in batch: netdom, oclist, ocsetup, SConfig, scregedit, ServerManagerCmd, srvinfo. |
+| id | summary | implementations |
+|---|---|---|
+| [win][] | Windows commands rebuilt in batch with their own options and messages: choice, clip, forfiles, setx, timeout, where, whoami, WMIC. | batchfile 0.1.1 |
+| [winold][] | Old Windows and Resource Kit commands rebuilt in batch: DelProf, DELTREE, freedisk, kill, sleep, tlist, uptime and more. | batchfile 0.1.1 |
+| [winserv][] | Windows Server commands rebuilt in batch: netdom, oclist, ocsetup, SConfig, scregedit, ServerManagerCmd, srvinfo. | batchfile 0.1.1 |
 
 ## dev
 
-| id | summary |
-|---|---|
-| [bac][] | Compiler for banix: builds one batch file from a command and every library it calls. |
-| [batpak][] | Packer for banix: puts exe, com, js, vbs, ps1 and any other files into one self-extracting batch file that keeps them in a cache and runs its entry. |
-| [diffutils][] | diff, cmp and patch for Windows, with GNU options and messages, written in JScript. |
+| id | summary | implementations |
+|---|---|---|
+| [bac][] | Compiler for banix: builds one batch file from a command and every library it calls. | batchfile 0.1.1 |
+| [batpak][] | Packer for banix: puts exe, com, js, vbs, ps1 and any other files into one self-extracting batch file that keeps them in a cache and runs its entry. | batchfile 0.1.2 |
+| [diffutils][] | diff, cmp and patch for Windows, with GNU options and messages, written in JScript. | jscript 0.1.0 |
 
 ## lib
 
-| id | summary |
-|---|---|
-| [acct][] | Local accounts for banix: users, groups, SIDs, domains and profiles. |
-| [argp][] | Argument parser for banix commands: GNU and Windows option styles, raw argument capture, handlers as labels. |
-| [bdb][] | Key=value files for banix: load and save keys by prefix, get, set, delete. |
-| [cim][] | WMI queries for banix: wmic where present, PowerShell otherwise. |
-| [dt][] | Dates and times for banix: day numbers, civil dates, current time, spans. |
-| [ifname][] | Stable Linux-style interface names for Windows adapters: eth0, wlan0, tap0, bnep0, p2p0. |
-| [jslib][] | The common part of the banix commands written in JScript, and the build that packs them into `.bat` files. |
+| id | summary | implementations |
+|---|---|---|
+| [acct][] | Local accounts for banix: users, groups, SIDs, domains and profiles. | batchfile 0.1.0 |
+| [argp][] | Argument parser for banix commands: GNU and Windows option styles, raw argument capture, handlers as labels. | batchfile 0.1.1 |
+| [bdb][] | Key=value files for banix: load and save keys by prefix, get, set, delete. | batchfile 0.1.0 |
+| [cim][] | WMI queries for banix: wmic where present, PowerShell otherwise. | batchfile 0.1.0 |
+| [dt][] | Dates and times for banix: day numbers, civil dates, current time, spans. | batchfile 0.1.0 |
+| [ifname][] | Stable Linux-style interface names for Windows adapters: eth0, wlan0, tap0, bnep0, p2p0. | batchfile 0.1.0 |
+| [jslib][] | The common part of the banix commands written in JScript, and the build that checks, tests and releases them. | jscript 0.2.0 |
 
 ## License
 

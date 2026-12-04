@@ -4,81 +4,83 @@
 
 Каталог ниже собирается сам: после каждого релиза пакета, раз в час и при изменении переопределения. Сборку и релизы пакетов делает общая workflow [package.yml](.github/workflows/package.yml).
 
+Пакет может быть написан на нескольких языках: репозитории `<id>-<kind>-in-<язык>-for-pm_batget` одного имени — его реализации. batget ставит исходники новейшего релиза; при равных версиях берёт batchfile, затем vbscript, jscript, powershell, пропуская то, что эта Windows не умеет запускать. Колонка «реализации» показывает все выпущенные.
+
 English: [README.md](README.md).
 
 ## system
 
-| id | summary |
-|---|---|
-| [archive][] | tar, zip и unzip для Windows через tar из Windows (bsdtar), с привычными опциями и сообщениями. |
-| [ash][] | POSIX-подобная командная оболочка для Windows на VBScript, поставляется одним самораспаковывающимся batch-файлом. |
-| [banix][] | Unix-подобное окружение для Windows на batch: раскладка корня и batget, его менеджер пакетов. |
-| [base][] | Повседневные команды banix одной установкой: оболочка, файлы, текст, процессы и поиск. |
-| [coreutils][] | whoami, id и uname для Windows, с опциями и сообщениями GNU. |
-| [cron][] | crontab для Windows: задания cron как задачи Планировщика заданий, на JScript. |
-| [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat и realpath для Windows, с опциями и сообщениями GNU, на JScript. |
-| [findutils][] | find и xargs для Windows, с опциями и сообщениями GNU, на JScript. |
-| [man][] | man, apropos и which для Windows: описания пакетов banix и то, откуда берётся команда. |
-| [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime и top для Windows, с опциями и выводом procps, на JScript. |
-| [screenfetch][] | screenfetch для Windows: сводка о системе рядом с логотипом. |
-| [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes и nproc для Windows, с опциями и сообщениями GNU, на JScript. |
-| [systemd][] | systemctl и journalctl для Windows: службы и журналы событий так, как их показывает systemd. |
-| [textutils][] | cat, grep, sed, cut, tr, sort, uniq, wc, head, tail и tee для Windows, с опциями и сообщениями GNU, на JScript. |
-| [util-linux][] | lsblk, lscpu, lsusb, lspci, last, mount, umount, blkid и dmesg для Windows, с опциями и выводом util-linux, на JScript. |
+| id | описание | реализации |
+|---|---|---|
+| [archive][] | tar, zip и unzip для Windows через tar из Windows (bsdtar), с привычными опциями и сообщениями. | batchfile 0.1.0 |
+| [ash][] | POSIX-подобная командная оболочка для Windows на VBScript, поставляется одним самораспаковывающимся batch-файлом. | vbscript 0.1.2 |
+| [banix][] | Unix-подобное окружение для Windows на batch: раскладка корня и batget, его менеджер пакетов. | batchfile 0.1.5 |
+| [base][] | Повседневные команды banix одной установкой: оболочка, файлы, текст, процессы и поиск. | meta |
+| [coreutils][] | whoami, id и uname для Windows, с опциями и сообщениями GNU. | batchfile 0.1.1 |
+| [cron][] | crontab для Windows: задания cron как задачи Планировщика заданий, на JScript. | jscript 0.1.0 |
+| [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat и realpath для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.1.0 |
+| [findutils][] | find и xargs для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.1.0 |
+| [man][] | man, apropos и which для Windows: описания пакетов banix и то, откуда берётся команда. | batchfile 0.1.0 |
+| [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime и top для Windows, с опциями и выводом procps, на JScript. | jscript 0.1.0 |
+| [screenfetch][] | screenfetch для Windows: сводка о системе рядом с логотипом. | batchfile 0.1.1 |
+| [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes и nproc для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.1.0 |
+| [systemd][] | systemctl и journalctl для Windows: службы и журналы событий так, как их показывает systemd. | batchfile 0.1.0 |
+| [textutils][] | cat, grep, sed, cut, tr, sort, uniq, wc, head, tail и tee для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.0 |
+| [util-linux][] | lsblk, lscpu, lsusb, lspci, last, mount, umount, blkid и dmesg для Windows, с опциями и выводом util-linux, на JScript. | jscript 0.1.0 |
 
 ## users
 
-| id | summary |
-|---|---|
-| [adduser][] | adduser для Windows: создание учётной записи в стиле Debian, с вопросами и значениями по умолчанию. |
-| [shadow][] | useradd и passwd для Windows, с опциями shadow-utils. |
-| [sudo][] | sudo и su для Windows: выполнить команду от имени администратора и увидеть её вывод в той же консоли. |
+| id | описание | реализации |
+|---|---|---|
+| [adduser][] | adduser для Windows: создание учётной записи в стиле Debian, с вопросами и значениями по умолчанию. | batchfile 0.1.1 |
+| [shadow][] | useradd и passwd для Windows, с опциями shadow-utils. | batchfile 0.1.1 |
+| [sudo][] | sudo и su для Windows: выполнить команду от имени администратора и увидеть её вывод в той же консоли. | batchfile 0.1.0 |
 
 ## net
 
-| id | summary |
-|---|---|
-| [dnsutils][] | host, dig и hostname для Windows, в форматах BIND и net-tools, на JScript. |
-| [iproute2][] | ip и ss для Windows: устройства, адреса, маршруты, соседи и сокеты. |
-| [iptables][] | iptables для Windows: таблица filter поверх Windows Firewall. |
-| [net][] | Сетевые команды banix одной установкой: интерфейсы, маршруты, сокеты, брандмауэр, Wi-Fi и DNS. |
-| [net-tools][] | ifconfig для Windows: просмотр и настройка интерфейсов по именам в стиле Linux. |
-| [wireless-tools][] | iwconfig для Windows: беспроводные интерфейсы и подключение к сетям. |
+| id | описание | реализации |
+|---|---|---|
+| [dnsutils][] | host, dig и hostname для Windows, в форматах BIND и net-tools, на JScript. | jscript 0.1.0 |
+| [iproute2][] | ip и ss для Windows: устройства, адреса, маршруты, соседи и сокеты. | batchfile 0.2.0 |
+| [iptables][] | iptables для Windows: таблица filter поверх Windows Firewall. | batchfile 0.1.1 |
+| [net][] | Сетевые команды banix одной установкой: интерфейсы, маршруты, сокеты, брандмауэр, Wi-Fi и DNS. | meta |
+| [net-tools][] | ifconfig для Windows: просмотр и настройка интерфейсов по именам в стиле Linux. | batchfile 0.1.1 |
+| [wireless-tools][] | iwconfig для Windows: беспроводные интерфейсы и подключение к сетям. | batchfile 0.1.1 |
 
 ## vendor
 
-| id | summary |
-|---|---|
-| [asus][] | Скрипты ASUS для banix: подсветка клавиатуры ноутбуков TUF через ATKACPI, без программ ASUS. |
-| [vendor][] | vendor и kbcolors для Windows: определение производителя железа и запуск его скриптов. |
+| id | описание | реализации |
+|---|---|---|
+| [asus][] | Скрипты ASUS для banix: подсветка клавиатуры ноутбуков TUF через ATKACPI, без программ ASUS. | batchfile 0.1.0 |
+| [vendor][] | vendor и kbcolors для Windows: определение производителя железа и запуск его скриптов. | batchfile 0.1.1 |
 
 ## compat
 
-| id | summary |
-|---|---|
-| [win][] | Команды Windows, пересобранные на batch со своими опциями и сообщениями: choice, clip, forfiles, setx, timeout, where, whoami, WMIC. |
-| [winold][] | Старые команды Windows и Resource Kit, пересобранные на batch: DelProf, DELTREE, freedisk, kill, sleep, tlist, uptime и другие. |
-| [winserv][] | Команды Windows Server, пересобранные на batch: netdom, oclist, ocsetup, SConfig, scregedit, ServerManagerCmd, srvinfo. |
+| id | описание | реализации |
+|---|---|---|
+| [win][] | Команды Windows, пересобранные на batch со своими опциями и сообщениями: choice, clip, forfiles, setx, timeout, where, whoami, WMIC. | batchfile 0.1.1 |
+| [winold][] | Старые команды Windows и Resource Kit, пересобранные на batch: DelProf, DELTREE, freedisk, kill, sleep, tlist, uptime и другие. | batchfile 0.1.1 |
+| [winserv][] | Команды Windows Server, пересобранные на batch: netdom, oclist, ocsetup, SConfig, scregedit, ServerManagerCmd, srvinfo. | batchfile 0.1.1 |
 
 ## dev
 
-| id | summary |
-|---|---|
-| [bac][] | Компилятор banix: собирает один batch-файл из команды и всех библиотек, которые она вызывает. |
-| [batpak][] | Упаковщик banix: кладёт exe, com, js, vbs, ps1 и любые другие файлы в один самораспаковывающийся batch-файл, который держит их в кэше и запускает точку входа. |
-| [diffutils][] | diff, cmp и patch для Windows, с опциями и сообщениями GNU, на JScript. |
+| id | описание | реализации |
+|---|---|---|
+| [bac][] | Компилятор banix: собирает один batch-файл из команды и всех библиотек, которые она вызывает. | batchfile 0.1.1 |
+| [batpak][] | Упаковщик banix: кладёт exe, com, js, vbs, ps1 и любые другие файлы в один самораспаковывающийся batch-файл, который держит их в кэше и запускает точку входа. | batchfile 0.1.2 |
+| [diffutils][] | diff, cmp и patch для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.1.0 |
 
 ## lib
 
-| id | summary |
-|---|---|
-| [acct][] | Локальные учётные записи для banix: пользователи, группы, SID, домены и профили. |
-| [argp][] | Разбор аргументов для команд banix: стили опций GNU и Windows, захват сырых аргументов, обработчики как метки. |
-| [bdb][] | Файлы key=value для banix: загрузка и сохранение ключей по префиксу, чтение, запись, удаление. |
-| [cim][] | Запросы WMI для banix: через wmic, если он есть, иначе через PowerShell. |
-| [dt][] | Даты и время для banix: номера дней, календарные даты, текущее время, интервалы. |
-| [ifname][] | Постоянные имена интерфейсов в стиле Linux для адаптеров Windows: eth0, wlan0, tap0, bnep0, p2p0. |
-| [jslib][] | Общая часть команд banix на JScript и сборка, которая упаковывает их в `.bat`. |
+| id | описание | реализации |
+|---|---|---|
+| [acct][] | Локальные учётные записи для banix: пользователи, группы, SID, домены и профили. | batchfile 0.1.0 |
+| [argp][] | Разбор аргументов для команд banix: стили опций GNU и Windows, захват сырых аргументов, обработчики как метки. | batchfile 0.1.1 |
+| [bdb][] | Файлы key=value для banix: загрузка и сохранение ключей по префиксу, чтение, запись, удаление. | batchfile 0.1.0 |
+| [cim][] | Запросы WMI для banix: через wmic, если он есть, иначе через PowerShell. | batchfile 0.1.0 |
+| [dt][] | Даты и время для banix: номера дней, календарные даты, текущее время, интервалы. | batchfile 0.1.0 |
+| [ifname][] | Постоянные имена интерфейсов в стиле Linux для адаптеров Windows: eth0, wlan0, tap0, bnep0, p2p0. | batchfile 0.1.0 |
+| [jslib][] | Общая часть команд banix на JScript и сборка, которая их проверяет, тестирует и выпускает. | jscript 0.2.0 |
 
 ## Лицензия
 
