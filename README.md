@@ -14,17 +14,18 @@ A package may be written in several languages: repositories `<id>-<kind>-in-<lan
 |---|---|---|
 | [archive][] | tar, zip and unzip for Windows, through the tar of Windows (bsdtar), with the options and messages people know. | batchfile 0.1.0 |
 | [ash][] | A POSIX-style command shell for Windows, written in VBScript and shipped as one self-extracting batch file. | vbscript 0.2.0 |
-| [banix][] | A Unix-like userland for Windows, written in batch: the root layout and batget, its package manager. | batchfile 0.2.0 |
+| [banix][] | A Unix-like userland for Windows, written in batch: the root layout and batget, its package manager. | batchfile 0.2.1 |
 | [base][] | The everyday commands of banix in one install: a shell, files, text, processes and searching. | meta |
 | [coreutils][] | whoami, id and uname for Windows, with GNU options and messages. | batchfile 0.1.1 |
 | [cron][] | crontab for Windows: cron jobs as tasks of the Task Scheduler, written in JScript. | jscript 0.2.0 |
 | [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat and realpath for Windows, with GNU options and messages, written in JScript. | jscript 0.2.0 |
 | [findutils][] | find and xargs for Windows, with GNU options and messages, written in JScript. | jscript 0.2.0 |
+| [journald][] | journalctl for Windows: the System and Application event logs the way journalctl shows the journal, written in JScript. | jscript 0.1.0 |
 | [man][] | man, apropos and which for Windows: the descriptions of banix packages, and where a command comes from. | batchfile 0.1.0 |
 | [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime and top for Windows, with the options and output of procps, written in JScript. | jscript 0.2.0 |
 | [screenfetch][] | screenfetch for Windows: a system summary beside a logo. | batchfile 0.1.1 |
 | [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes and nproc for Windows, with GNU options and messages, written in JScript. | jscript 0.2.0 |
-| [systemd][] | systemctl and journalctl for Windows: services and event logs the way systemd shows them. | batchfile 0.1.0 |
+| [systemd][] | systemctl for Windows: services the way systemd shows them, in batch. | batchfile 0.2.0 |
 | [textutils][] | cat, grep, sed, cut, tr, sort, uniq, wc, head, tail and tee for Windows, with GNU options and messages, written in JScript. | jscript 0.3.0 |
 | [util-linux][] | lsblk, lscpu, lsusb, lspci, last, mount, umount, blkid and dmesg for Windows, with the options and output of util-linux, written in JScript. | jscript 0.2.0 |
 
@@ -51,8 +52,8 @@ A package may be written in several languages: repositories `<id>-<kind>-in-<lan
 
 | id | summary | implementations |
 |---|---|---|
-| [asus][] | ASUS scripts for banix: keyboard backlight of TUF laptops through ATKACPI, no ASUS software. | batchfile 0.1.0 |
-| [vendor][] | vendor and kbcolors for Windows: find the hardware vendor and run its scripts. | batchfile 0.1.1 |
+| [asus][] | ASUS scripts for banix: keyboard backlight of TUF laptops through ATKACPI, no ASUS software. | powershell 0.2.0 |
+| [vendor][] | vendor and kbcolors for Windows: find the hardware vendor and run its scripts. | batchfile 0.1.2 |
 
 ## compat
 
@@ -91,7 +92,7 @@ MIT, see [LICENSE.md](LICENSE.md).
 [archive]: https://github.com/slnknrr-dev/archive-cli-in-batchfile-for-pm_batget
 [argp]: https://github.com/slnknrr-dev/argp-lib-in-batchfile-for-pm_batget
 [ash]: https://github.com/slnknrr-dev/ash-cli-in-vbscript-for-pm_batget
-[asus]: https://github.com/slnknrr-dev/asus-sys-in-batchfile-for-pm_batget
+[asus]: https://github.com/slnknrr-dev/asus-sys-in-powershell-for-pm_batget
 [bac]: https://github.com/slnknrr-dev/bac-cli-in-batchfile-for-pm_batget
 [banix]: banix/README.md
 [base]: base/README.md
@@ -108,6 +109,7 @@ MIT, see [LICENSE.md](LICENSE.md).
 [ifname]: https://github.com/slnknrr-dev/ifname-lib-in-batchfile-for-pm_batget
 [iproute2]: https://github.com/slnknrr-dev/iproute2-cli-in-batchfile-for-pm_batget
 [iptables]: https://github.com/slnknrr-dev/iptables-cli-in-batchfile-for-pm_batget
+[journald]: https://github.com/slnknrr-dev/journald-cli-in-jscript-for-pm_batget
 [jslib]: https://github.com/slnknrr-dev/jslib-lib-in-jscript-for-pm_batget
 [man]: https://github.com/slnknrr-dev/man-cli-in-batchfile-for-pm_batget
 [net]: net/README.md

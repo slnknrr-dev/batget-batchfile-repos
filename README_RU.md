@@ -14,17 +14,18 @@ English: [README.md](README.md).
 |---|---|---|
 | [archive][] | tar, zip и unzip для Windows через tar из Windows (bsdtar), с привычными опциями и сообщениями. | batchfile 0.1.0 |
 | [ash][] | POSIX-подобная командная оболочка для Windows на VBScript, поставляется одним самораспаковывающимся batch-файлом. | vbscript 0.2.0 |
-| [banix][] | Unix-подобное окружение для Windows на batch: раскладка корня и batget, его менеджер пакетов. | batchfile 0.2.0 |
+| [banix][] | Unix-подобное окружение для Windows на batch: раскладка корня и batget, его менеджер пакетов. | batchfile 0.2.1 |
 | [base][] | Повседневные команды banix одной установкой: оболочка, файлы, текст, процессы и поиск. | meta |
 | [coreutils][] | whoami, id и uname для Windows, с опциями и сообщениями GNU. | batchfile 0.1.1 |
 | [cron][] | crontab для Windows: задания cron как задачи Планировщика заданий, на JScript. | jscript 0.2.0 |
 | [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat и realpath для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.0 |
 | [findutils][] | find и xargs для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.0 |
+| [journald][] | journalctl для Windows: журналы событий System и Application так, как journalctl показывает journal, на JScript. | jscript 0.1.0 |
 | [man][] | man, apropos и which для Windows: описания пакетов banix и то, откуда берётся команда. | batchfile 0.1.0 |
 | [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime и top для Windows, с опциями и выводом procps, на JScript. | jscript 0.2.0 |
 | [screenfetch][] | screenfetch для Windows: сводка о системе рядом с логотипом. | batchfile 0.1.1 |
 | [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes и nproc для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.0 |
-| [systemd][] | systemctl и journalctl для Windows: службы и журналы событий так, как их показывает systemd. | batchfile 0.1.0 |
+| [systemd][] | systemctl для Windows: службы так, как их показывает systemd, на batch. | batchfile 0.2.0 |
 | [textutils][] | cat, grep, sed, cut, tr, sort, uniq, wc, head, tail и tee для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.3.0 |
 | [util-linux][] | lsblk, lscpu, lsusb, lspci, last, mount, umount, blkid и dmesg для Windows, с опциями и выводом util-linux, на JScript. | jscript 0.2.0 |
 
@@ -51,8 +52,8 @@ English: [README.md](README.md).
 
 | id | описание | реализации |
 |---|---|---|
-| [asus][] | Скрипты ASUS для banix: подсветка клавиатуры ноутбуков TUF через ATKACPI, без программ ASUS. | batchfile 0.1.0 |
-| [vendor][] | vendor и kbcolors для Windows: определение производителя железа и запуск его скриптов. | batchfile 0.1.1 |
+| [asus][] | Скрипты ASUS для banix: подсветка клавиатуры ноутбуков TUF через ATKACPI, без программ ASUS. | powershell 0.2.0 |
+| [vendor][] | vendor и kbcolors для Windows: определение производителя железа и запуск его скриптов. | batchfile 0.1.2 |
 
 ## compat
 
@@ -91,7 +92,7 @@ MIT, см. [LICENSE.md](LICENSE.md).
 [archive]: https://github.com/slnknrr-dev/archive-cli-in-batchfile-for-pm_batget
 [argp]: https://github.com/slnknrr-dev/argp-lib-in-batchfile-for-pm_batget
 [ash]: https://github.com/slnknrr-dev/ash-cli-in-vbscript-for-pm_batget
-[asus]: https://github.com/slnknrr-dev/asus-sys-in-batchfile-for-pm_batget
+[asus]: https://github.com/slnknrr-dev/asus-sys-in-powershell-for-pm_batget
 [bac]: https://github.com/slnknrr-dev/bac-cli-in-batchfile-for-pm_batget
 [banix]: banix/README_RU.md
 [base]: base/README_RU.md
@@ -108,6 +109,7 @@ MIT, см. [LICENSE.md](LICENSE.md).
 [ifname]: https://github.com/slnknrr-dev/ifname-lib-in-batchfile-for-pm_batget
 [iproute2]: https://github.com/slnknrr-dev/iproute2-cli-in-batchfile-for-pm_batget
 [iptables]: https://github.com/slnknrr-dev/iptables-cli-in-batchfile-for-pm_batget
+[journald]: https://github.com/slnknrr-dev/journald-cli-in-jscript-for-pm_batget
 [jslib]: https://github.com/slnknrr-dev/jslib-lib-in-jscript-for-pm_batget
 [man]: https://github.com/slnknrr-dev/man-cli-in-batchfile-for-pm_batget
 [net]: net/README_RU.md
