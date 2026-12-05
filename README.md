@@ -21,7 +21,7 @@ A package may be written in several languages: repositories `<id>-<kind>-in-<lan
 | [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat and realpath for Windows, with GNU options and messages, written in JScript. | jscript 0.2.1 |
 | [findutils][] | find and xargs for Windows, with GNU options and messages, written in JScript. | jscript 0.2.1 |
 | [journald][] | journalctl for Windows: the System and Application event logs the way journalctl shows the journal, written in JScript. | jscript 0.1.1 |
-| [man][] | man, apropos and which for Windows: the descriptions of banix packages, and where a command comes from. | batchfile 0.1.0 |
+| [man][] | man, apropos and which for Windows: the descriptions of banix packages, and where a command comes from. | batchfile 0.1.1 |
 | [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime and top for Windows, with the options and output of procps, written in JScript. | jscript 0.2.1 |
 | [screenfetch][] | screenfetch for Windows: a system summary beside a logo. | batchfile 0.1.1 |
 | [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes and nproc for Windows, with GNU options and messages, written in JScript. | jscript 0.2.1 |

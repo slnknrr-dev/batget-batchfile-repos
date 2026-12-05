@@ -21,7 +21,7 @@ English: [README.md](README.md).
 | [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat и realpath для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.1 |
 | [findutils][] | find и xargs для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.1 |
 | [journald][] | journalctl для Windows: журналы событий System и Application так, как journalctl показывает journal, на JScript. | jscript 0.1.1 |
-| [man][] | man, apropos и which для Windows: описания пакетов banix и то, откуда берётся команда. | batchfile 0.1.0 |
+| [man][] | man, apropos и which для Windows: описания пакетов banix и то, откуда берётся команда. | batchfile 0.1.1 |
 | [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime и top для Windows, с опциями и выводом procps, на JScript. | jscript 0.2.1 |
 | [screenfetch][] | screenfetch для Windows: сводка о системе рядом с логотипом. | batchfile 0.1.1 |
 | [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes и nproc для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.1 |
