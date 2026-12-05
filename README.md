@@ -12,22 +12,28 @@ A package may be written in several languages: repositories `<id>-<kind>-in-<lan
 
 | id | summary | implementations |
 |---|---|---|
+| [acl][] | getfacl, setfacl and chown for Windows: the access lists of NTFS read and changed with the commands of Linux. | batchfile 0.1.0 |
 | [archive][] | tar, zip and unzip for Windows, through the tar of Windows (bsdtar), with the options and messages people know. | batchfile 0.1.0 |
 | [ash][] | A POSIX-style command shell for Windows, written in VBScript and shipped as one self-extracting batch file. | vbscript 0.2.0 |
+| [at][] | at, atq and atrm for Windows: commands that run once, later, through the Task Scheduler. | batchfile 0.1.0 |
 | [banix][] | A Unix-like userland for Windows, written in batch: the root layout and batget, its package manager. | batchfile 0.2.1 |
 | [base][] | The everyday commands of banix in one install: a shell, files, text, processes and searching. | meta |
-| [coreutils][] | whoami, id and uname for Windows, with GNU options and messages. | batchfile 0.1.1 |
+| [coreutils][] | whoami, id, uname, base64 and the md5/sha checksums for Windows, with GNU options and messages. | batchfile 0.2.0 |
 | [cron][] | crontab for Windows: cron jobs as tasks of the Task Scheduler, written in JScript. | jscript 0.2.1 |
 | [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat and realpath for Windows, with GNU options and messages, written in JScript. | jscript 0.2.1 |
 | [findutils][] | find and xargs for Windows, with GNU options and messages, written in JScript. | jscript 0.2.1 |
 | [journald][] | journalctl for Windows: the System and Application event logs the way journalctl shows the journal, written in JScript. | jscript 0.1.1 |
+| [logrotate][] | logrotate for Windows: rotates, compresses and removes log files as a logrotate configuration says. | batchfile 0.1.0 |
+| [lsof][] | lsof and fuser for Windows: which process holds a file, which one listens on a port, written in PowerShell. | powershell 0.1.0 |
 | [man][] | man, apropos and which for Windows: the descriptions of banix packages, and where a command comes from. | batchfile 0.1.1 |
-| [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime and top for Windows, with the options and output of procps, written in JScript. | jscript 0.2.1 |
+| [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime, top and watch for Windows, with the options and output of procps, written in JScript. | jscript 0.3.0 |
 | [screenfetch][] | screenfetch for Windows: a system summary beside a logo. | batchfile 0.1.1 |
 | [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes and nproc for Windows, with GNU options and messages, written in JScript. | jscript 0.2.1 |
+| [sysstat][] | iostat, vmstat and sar for Windows: the processor, memory, disks and network over time, written in JScript. | jscript 0.1.0 |
 | [systemd][] | systemctl for Windows: services the way systemd shows them, in batch. | batchfile 0.2.0 |
 | [textutils][] | cat, grep, sed, cut, tr, sort, uniq, wc, head, tail and tee for Windows, with GNU options and messages, written in JScript. | jscript 0.3.1 |
 | [util-linux][] | lsblk, lscpu, lsusb, lspci, last, mount, umount, blkid and dmesg for Windows, with the options and output of util-linux, written in JScript. | jscript 0.2.1 |
+| [winupdate][] | Windows Update from the console: list, install and the history of updates, written in VBScript. | vbscript 0.1.0 |
 
 ## users
 
@@ -42,10 +48,13 @@ A package may be written in several languages: repositories `<id>-<kind>-in-<lan
 | id | summary | implementations |
 |---|---|---|
 | [dnsutils][] | host, dig and hostname for Windows, in the formats of BIND and net-tools, written in JScript. | jscript 0.2.1 |
+| [inetutils][] | ping, traceroute, nc and wget for Windows: the options of Linux on the network tools Windows has. | batchfile 0.1.0 |
 | [iproute2][] | ip and ss for Windows: devices, addresses, routes, neighbours and sockets. | batchfile 0.2.0 |
 | [iptables][] | iptables for Windows: the filter table over Windows Firewall. | batchfile 0.1.1 |
 | [net][] | The network commands of banix in one install: interfaces, routes, sockets, firewall, Wi-Fi and DNS. | meta |
 | [net-tools][] | ifconfig for Windows: show and configure interfaces by Linux-style names. | batchfile 0.1.1 |
+| [openssh][] | ssh-copy-id for Windows: puts your public key into `~/.ssh/authorized_keys` of a Unix host, through the ssh of Windows. | batchfile 0.1.0 |
+| [resolved][] | resolvectl for Windows: the DNS servers, search domains and cache of Windows, the way systemd-resolved shows them. | batchfile 0.1.0 |
 | [wireless-tools][] | iwconfig for Windows: show wireless interfaces and join networks. | batchfile 0.1.1 |
 
 ## vendor
@@ -88,11 +97,13 @@ A package may be written in several languages: repositories `<id>-<kind>-in-<lan
 MIT, see [LICENSE.md](LICENSE.md).
 
 [acct]: https://github.com/slnknrr-dev/acct-lib-in-batchfile-for-pm_batget
+[acl]: https://github.com/slnknrr-dev/acl-cli-in-batchfile-for-pm_batget
 [adduser]: https://github.com/slnknrr-dev/adduser-cli-in-batchfile-for-pm_batget
 [archive]: https://github.com/slnknrr-dev/archive-cli-in-batchfile-for-pm_batget
 [argp]: https://github.com/slnknrr-dev/argp-lib-in-batchfile-for-pm_batget
 [ash]: https://github.com/slnknrr-dev/ash-cli-in-vbscript-for-pm_batget
 [asus]: https://github.com/slnknrr-dev/asus-sys-in-powershell-for-pm_batget
+[at]: https://github.com/slnknrr-dev/at-cli-in-batchfile-for-pm_batget
 [bac]: https://github.com/slnknrr-dev/bac-cli-in-batchfile-for-pm_batget
 [banix]: banix/README.md
 [base]: base/README.md
@@ -107,18 +118,24 @@ MIT, see [LICENSE.md](LICENSE.md).
 [fileutils]: https://github.com/slnknrr-dev/fileutils-cli-in-jscript-for-pm_batget
 [findutils]: https://github.com/slnknrr-dev/findutils-cli-in-jscript-for-pm_batget
 [ifname]: https://github.com/slnknrr-dev/ifname-lib-in-batchfile-for-pm_batget
+[inetutils]: https://github.com/slnknrr-dev/inetutils-cli-in-batchfile-for-pm_batget
 [iproute2]: https://github.com/slnknrr-dev/iproute2-cli-in-batchfile-for-pm_batget
 [iptables]: https://github.com/slnknrr-dev/iptables-cli-in-batchfile-for-pm_batget
 [journald]: https://github.com/slnknrr-dev/journald-cli-in-jscript-for-pm_batget
 [jslib]: https://github.com/slnknrr-dev/jslib-lib-in-jscript-for-pm_batget
+[logrotate]: https://github.com/slnknrr-dev/logrotate-cli-in-batchfile-for-pm_batget
+[lsof]: https://github.com/slnknrr-dev/lsof-cli-in-powershell-for-pm_batget
 [man]: https://github.com/slnknrr-dev/man-cli-in-batchfile-for-pm_batget
 [net]: net/README.md
 [net-tools]: https://github.com/slnknrr-dev/net-tools-cli-in-batchfile-for-pm_batget
+[openssh]: https://github.com/slnknrr-dev/openssh-cli-in-batchfile-for-pm_batget
 [procps]: https://github.com/slnknrr-dev/procps-cli-in-jscript-for-pm_batget
+[resolved]: https://github.com/slnknrr-dev/resolved-cli-in-batchfile-for-pm_batget
 [screenfetch]: https://github.com/slnknrr-dev/screenfetch-cli-in-batchfile-for-pm_batget
 [shadow]: https://github.com/slnknrr-dev/shadow-cli-in-batchfile-for-pm_batget
 [shellutils]: https://github.com/slnknrr-dev/shellutils-cli-in-jscript-for-pm_batget
 [sudo]: https://github.com/slnknrr-dev/sudo-cli-in-batchfile-for-pm_batget
+[sysstat]: https://github.com/slnknrr-dev/sysstat-cli-in-jscript-for-pm_batget
 [systemd]: https://github.com/slnknrr-dev/systemd-cli-in-batchfile-for-pm_batget
 [textutils]: https://github.com/slnknrr-dev/textutils-cli-in-jscript-for-pm_batget
 [util-linux]: https://github.com/slnknrr-dev/util-linux-cli-in-jscript-for-pm_batget
@@ -126,4 +143,5 @@ MIT, see [LICENSE.md](LICENSE.md).
 [win]: https://github.com/slnknrr-dev/win-cli-in-batchfile-for-pm_batget
 [winold]: https://github.com/slnknrr-dev/winold-cli-in-batchfile-for-pm_batget
 [winserv]: https://github.com/slnknrr-dev/winserv-cli-in-batchfile-for-pm_batget
+[winupdate]: https://github.com/slnknrr-dev/winupdate-cli-in-vbscript-for-pm_batget
 [wireless-tools]: https://github.com/slnknrr-dev/wireless-tools-cli-in-batchfile-for-pm_batget

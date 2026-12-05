@@ -12,22 +12,28 @@ English: [README.md](README.md).
 
 | id | описание | реализации |
 |---|---|---|
+| [acl][] | getfacl, setfacl и chown для Windows: списки доступа NTFS читаются и меняются командами Linux. | batchfile 0.1.0 |
 | [archive][] | tar, zip и unzip для Windows через tar из Windows (bsdtar), с привычными опциями и сообщениями. | batchfile 0.1.0 |
 | [ash][] | POSIX-подобная командная оболочка для Windows на VBScript, поставляется одним самораспаковывающимся batch-файлом. | vbscript 0.2.0 |
+| [at][] | at, atq и atrm для Windows: команды, которые выполняются один раз, позже, через Планировщик заданий. | batchfile 0.1.0 |
 | [banix][] | Unix-подобное окружение для Windows на batch: раскладка корня и batget, его менеджер пакетов. | batchfile 0.2.1 |
 | [base][] | Повседневные команды banix одной установкой: оболочка, файлы, текст, процессы и поиск. | meta |
-| [coreutils][] | whoami, id и uname для Windows, с опциями и сообщениями GNU. | batchfile 0.1.1 |
+| [coreutils][] | whoami, id, uname, base64 и контрольные суммы md5/sha для Windows, с опциями и сообщениями GNU. | batchfile 0.2.0 |
 | [cron][] | crontab для Windows: задания cron как задачи Планировщика заданий, на JScript. | jscript 0.2.1 |
 | [fileutils][] | ls, cp, mv, rm, mkdir, rmdir, touch, ln, chmod, df, du, stat и realpath для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.1 |
 | [findutils][] | find и xargs для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.1 |
 | [journald][] | journalctl для Windows: журналы событий System и Application так, как journalctl показывает journal, на JScript. | jscript 0.1.1 |
+| [logrotate][] | logrotate для Windows: ротирует, сжимает и удаляет журналы так, как сказано в конфигурации logrotate. | batchfile 0.1.0 |
+| [lsof][] | lsof и fuser для Windows: какой процесс держит файл, какой слушает порт, на PowerShell. | powershell 0.1.0 |
 | [man][] | man, apropos и which для Windows: описания пакетов banix и то, откуда берётся команда. | batchfile 0.1.1 |
-| [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime и top для Windows, с опциями и выводом procps, на JScript. | jscript 0.2.1 |
+| [procps][] | ps, kill, pkill, pgrep, pidof, free, uptime, top и watch для Windows, с опциями и выводом procps, на JScript. | jscript 0.3.0 |
 | [screenfetch][] | screenfetch для Windows: сводка о системе рядом с логотипом. | batchfile 0.1.1 |
 | [shellutils][] | date, env, basename, dirname, seq, sleep, printf, yes и nproc для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.2.1 |
+| [sysstat][] | iostat, vmstat и sar для Windows: процессор, память, диски и сеть во времени, на JScript. | jscript 0.1.0 |
 | [systemd][] | systemctl для Windows: службы так, как их показывает systemd, на batch. | batchfile 0.2.0 |
 | [textutils][] | cat, grep, sed, cut, tr, sort, uniq, wc, head, tail и tee для Windows, с опциями и сообщениями GNU, на JScript. | jscript 0.3.1 |
 | [util-linux][] | lsblk, lscpu, lsusb, lspci, last, mount, umount, blkid и dmesg для Windows, с опциями и выводом util-linux, на JScript. | jscript 0.2.1 |
+| [winupdate][] | Windows Update из консоли: список, установка и история обновлений, на VBScript. | vbscript 0.1.0 |
 
 ## users
 
@@ -42,10 +48,13 @@ English: [README.md](README.md).
 | id | описание | реализации |
 |---|---|---|
 | [dnsutils][] | host, dig и hostname для Windows, в форматах BIND и net-tools, на JScript. | jscript 0.2.1 |
+| [inetutils][] | ping, traceroute, nc и wget для Windows: опции Linux поверх сетевых утилит, которые в Windows уже есть. | batchfile 0.1.0 |
 | [iproute2][] | ip и ss для Windows: устройства, адреса, маршруты, соседи и сокеты. | batchfile 0.2.0 |
 | [iptables][] | iptables для Windows: таблица filter поверх Windows Firewall. | batchfile 0.1.1 |
 | [net][] | Сетевые команды banix одной установкой: интерфейсы, маршруты, сокеты, брандмауэр, Wi-Fi и DNS. | meta |
 | [net-tools][] | ifconfig для Windows: просмотр и настройка интерфейсов по именам в стиле Linux. | batchfile 0.1.1 |
+| [openssh][] | ssh-copy-id для Windows: кладёт ваш открытый ключ в `~/.ssh/authorized_keys` Unix-хоста через ssh из Windows. | batchfile 0.1.0 |
+| [resolved][] | resolvectl для Windows: DNS-серверы, домены поиска и кэш Windows так, как их показывает systemd-resolved. | batchfile 0.1.0 |
 | [wireless-tools][] | iwconfig для Windows: беспроводные интерфейсы и подключение к сетям. | batchfile 0.1.1 |
 
 ## vendor
@@ -88,11 +97,13 @@ English: [README.md](README.md).
 MIT, см. [LICENSE.md](LICENSE.md).
 
 [acct]: https://github.com/slnknrr-dev/acct-lib-in-batchfile-for-pm_batget
+[acl]: https://github.com/slnknrr-dev/acl-cli-in-batchfile-for-pm_batget
 [adduser]: https://github.com/slnknrr-dev/adduser-cli-in-batchfile-for-pm_batget
 [archive]: https://github.com/slnknrr-dev/archive-cli-in-batchfile-for-pm_batget
 [argp]: https://github.com/slnknrr-dev/argp-lib-in-batchfile-for-pm_batget
 [ash]: https://github.com/slnknrr-dev/ash-cli-in-vbscript-for-pm_batget
 [asus]: https://github.com/slnknrr-dev/asus-sys-in-powershell-for-pm_batget
+[at]: https://github.com/slnknrr-dev/at-cli-in-batchfile-for-pm_batget
 [bac]: https://github.com/slnknrr-dev/bac-cli-in-batchfile-for-pm_batget
 [banix]: banix/README_RU.md
 [base]: base/README_RU.md
@@ -107,18 +118,24 @@ MIT, см. [LICENSE.md](LICENSE.md).
 [fileutils]: https://github.com/slnknrr-dev/fileutils-cli-in-jscript-for-pm_batget
 [findutils]: https://github.com/slnknrr-dev/findutils-cli-in-jscript-for-pm_batget
 [ifname]: https://github.com/slnknrr-dev/ifname-lib-in-batchfile-for-pm_batget
+[inetutils]: https://github.com/slnknrr-dev/inetutils-cli-in-batchfile-for-pm_batget
 [iproute2]: https://github.com/slnknrr-dev/iproute2-cli-in-batchfile-for-pm_batget
 [iptables]: https://github.com/slnknrr-dev/iptables-cli-in-batchfile-for-pm_batget
 [journald]: https://github.com/slnknrr-dev/journald-cli-in-jscript-for-pm_batget
 [jslib]: https://github.com/slnknrr-dev/jslib-lib-in-jscript-for-pm_batget
+[logrotate]: https://github.com/slnknrr-dev/logrotate-cli-in-batchfile-for-pm_batget
+[lsof]: https://github.com/slnknrr-dev/lsof-cli-in-powershell-for-pm_batget
 [man]: https://github.com/slnknrr-dev/man-cli-in-batchfile-for-pm_batget
 [net]: net/README_RU.md
 [net-tools]: https://github.com/slnknrr-dev/net-tools-cli-in-batchfile-for-pm_batget
+[openssh]: https://github.com/slnknrr-dev/openssh-cli-in-batchfile-for-pm_batget
 [procps]: https://github.com/slnknrr-dev/procps-cli-in-jscript-for-pm_batget
+[resolved]: https://github.com/slnknrr-dev/resolved-cli-in-batchfile-for-pm_batget
 [screenfetch]: https://github.com/slnknrr-dev/screenfetch-cli-in-batchfile-for-pm_batget
 [shadow]: https://github.com/slnknrr-dev/shadow-cli-in-batchfile-for-pm_batget
 [shellutils]: https://github.com/slnknrr-dev/shellutils-cli-in-jscript-for-pm_batget
 [sudo]: https://github.com/slnknrr-dev/sudo-cli-in-batchfile-for-pm_batget
+[sysstat]: https://github.com/slnknrr-dev/sysstat-cli-in-jscript-for-pm_batget
 [systemd]: https://github.com/slnknrr-dev/systemd-cli-in-batchfile-for-pm_batget
 [textutils]: https://github.com/slnknrr-dev/textutils-cli-in-jscript-for-pm_batget
 [util-linux]: https://github.com/slnknrr-dev/util-linux-cli-in-jscript-for-pm_batget
@@ -126,4 +143,5 @@ MIT, см. [LICENSE.md](LICENSE.md).
 [win]: https://github.com/slnknrr-dev/win-cli-in-batchfile-for-pm_batget
 [winold]: https://github.com/slnknrr-dev/winold-cli-in-batchfile-for-pm_batget
 [winserv]: https://github.com/slnknrr-dev/winserv-cli-in-batchfile-for-pm_batget
+[winupdate]: https://github.com/slnknrr-dev/winupdate-cli-in-vbscript-for-pm_batget
 [wireless-tools]: https://github.com/slnknrr-dev/wireless-tools-cli-in-batchfile-for-pm_batget
