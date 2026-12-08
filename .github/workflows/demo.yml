@@ -1,0 +1,42 @@
+name: demo
+
+# Called by a banix package after its release job:
+#   jobs:
+#     demo:
+#       needs: package
+#       if: github.event_name != 'pull_request'
+#       uses: slnknrr-dev/batget-batchfile-repos/.github/workflows/demo.yml@main
+# batget installs the package from its newest release into a fresh banix root; every demo/<name>.txt runs there
+# and becomes demo/<name>.svg. A line that fails stops the job. The pictures come out as the artifact "demo";
+# when they differ from the committed ones, the job says so.
+
+on:
+  workflow_call:
+
+jobs:
+  demo:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: slnknrr-dev/batget-batchfile-repos
+          path: .index
+      - name: Run the demos, draw the pictures
+        run: bash .index/.github/scripts/demo.sh
+      - name: Compare with the committed pictures
+        run: |
+          changed=$(git status --porcelain -- demo | grep '\.svg$' || true)
+          if [ -n "$changed" ]; then
+            echo "::notice::the pictures differ from the committed ones; take them from the artifact demo:"
+            echo "$changed"
+          else
+            echo "the pictures equal the committed ones"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo
+          path: demo/*.svg
