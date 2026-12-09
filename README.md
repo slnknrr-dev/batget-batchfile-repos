@@ -16,7 +16,7 @@ A package may be written in several languages: repositories `<id>-<kind>-in-<lan
 | [archive][] | tar, zip and unzip for Windows, through the tar of Windows (bsdtar), with the options and messages people know. | batchfile 0.1.0 |
 | [ash][] | A POSIX-style command shell for Windows, written in VBScript and shipped as one self-extracting batch file. | vbscript 0.2.0 |
 | [at][] | at, atq and atrm for Windows: commands that run once, later, through the Task Scheduler. | batchfile 0.1.0 |
-| [banix][] | A Unix-like userland for Windows, written in batch: the root layout and batget, its package manager. | batchfile 0.2.1 |
+| [banix][] | A Unix-like userland for Windows, written in batch: the root layout and batget, its package manager. | batchfile 0.2.2 |
 | [base][] | The everyday commands of banix in one install: a shell, files, text, processes and searching. | meta |
 | [coreutils][] | whoami, id, uname, base64 and the md5/sha checksums for Windows, with GNU options and messages. | batchfile 0.2.0 |
 | [cron][] | crontab for Windows: cron jobs as tasks of the Task Scheduler, written in JScript. | jscript 0.2.1 |

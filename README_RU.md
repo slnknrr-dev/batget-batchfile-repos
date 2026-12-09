@@ -16,7 +16,7 @@ English: [README.md](README.md).
 | [archive][] | tar, zip и unzip для Windows через tar из Windows (bsdtar), с привычными опциями и сообщениями. | batchfile 0.1.0 |
 | [ash][] | POSIX-подобная командная оболочка для Windows на VBScript, поставляется одним самораспаковывающимся batch-файлом. | vbscript 0.2.0 |
 | [at][] | at, atq и atrm для Windows: команды, которые выполняются один раз, позже, через Планировщик заданий. | batchfile 0.1.0 |
-| [banix][] | Unix-подобное окружение для Windows на batch: раскладка корня и batget, его менеджер пакетов. | batchfile 0.2.1 |
+| [banix][] | Unix-подобное окружение для Windows на batch: раскладка корня и batget, его менеджер пакетов. | batchfile 0.2.2 |
 | [base][] | Повседневные команды banix одной установкой: оболочка, файлы, текст, процессы и поиск. | meta |
 | [coreutils][] | whoami, id, uname, base64 и контрольные суммы md5/sha для Windows, с опциями и сообщениями GNU. | batchfile 0.2.0 |
 | [cron][] | crontab для Windows: задания cron как задачи Планировщика заданий, на JScript. | jscript 0.2.1 |
